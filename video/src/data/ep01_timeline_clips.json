@@ -1,0 +1,5994 @@
+{
+  "speaker": "multi_female_tuanzi_v3_uranus_bigtts",
+  "speed": 1.0,
+  "model_id": "doubao-seed-tts-3.0",
+  "note": "单句可拖动时间轴切片清单：Remotion 按序列挂载每个 clip，可按画面节奏自由调整每句的 gap_after_sec，无需重跑 TTS 或重剪音频。",
+  "clip_count": 35,
+  "clips": [
+    {
+      "id": "sec_01a_01",
+      "section_id": "sec_01a",
+      "file": "video/public/audio/ep01/clips/sec_01a_01.mp3",
+      "duration_sec": 7.48,
+      "default_gap_after_sec": 1.15,
+      "text": "这是凌晨三点的北京，万籁俱寂，大多数人都已进入梦乡，路上几乎没有车。",
+      "words": [
+        {
+          "word": "这",
+          "startTime": 0.0,
+          "endTime": 0.16
+        },
+        {
+          "word": "是",
+          "startTime": 0.16,
+          "endTime": 0.28
+        },
+        {
+          "word": "凌",
+          "startTime": 0.32,
+          "endTime": 0.52
+        },
+        {
+          "word": "晨",
+          "startTime": 0.56,
+          "endTime": 0.72
+        },
+        {
+          "word": "三",
+          "startTime": 0.8,
+          "endTime": 0.96
+        },
+        {
+          "word": "点",
+          "startTime": 0.96,
+          "endTime": 1.16
+        },
+        {
+          "word": "的",
+          "startTime": 1.16,
+          "endTime": 1.32
+        },
+        {
+          "word": "北",
+          "startTime": 1.32,
+          "endTime": 1.52
+        },
+        {
+          "word": "京",
+          "startTime": 1.52,
+          "endTime": 1.72
+        },
+        {
+          "word": "，",
+          "startTime": 1.72,
+          "endTime": 1.72
+        },
+        {
+          "word": "万",
+          "startTime": 2.12,
+          "endTime": 2.24
+        },
+        {
+          "word": "籁",
+          "startTime": 2.4,
+          "endTime": 2.44
+        },
+        {
+          "word": "俱",
+          "startTime": 2.68,
+          "endTime": 2.72
+        },
+        {
+          "word": "寂",
+          "startTime": 2.92,
+          "endTime": 2.96
+        },
+        {
+          "word": "，",
+          "startTime": 2.96,
+          "endTime": 2.96
+        },
+        {
+          "word": "大",
+          "startTime": 3.6,
+          "endTime": 3.84
+        },
+        {
+          "word": "多",
+          "startTime": 3.84,
+          "endTime": 4.0
+        },
+        {
+          "word": "数",
+          "startTime": 4.0,
+          "endTime": 4.16
+        },
+        {
+          "word": "人",
+          "startTime": 4.16,
+          "endTime": 4.32
+        },
+        {
+          "word": "都",
+          "startTime": 4.32,
+          "endTime": 4.48
+        },
+        {
+          "word": "已",
+          "startTime": 4.48,
+          "endTime": 4.68
+        },
+        {
+          "word": "进",
+          "startTime": 4.72,
+          "endTime": 4.88
+        },
+        {
+          "word": "入",
+          "startTime": 4.88,
+          "endTime": 5.08
+        },
+        {
+          "word": "梦",
+          "startTime": 5.08,
+          "endTime": 5.24
+        },
+        {
+          "word": "乡",
+          "startTime": 5.44,
+          "endTime": 5.52
+        },
+        {
+          "word": "，",
+          "startTime": 5.52,
+          "endTime": 5.52
+        },
+        {
+          "word": "路",
+          "startTime": 6.0,
+          "endTime": 6.2
+        },
+        {
+          "word": "上",
+          "startTime": 6.2,
+          "endTime": 6.44
+        },
+        {
+          "word": "几",
+          "startTime": 6.44,
+          "endTime": 6.52
+        },
+        {
+          "word": "乎",
+          "startTime": 6.52,
+          "endTime": 6.64
+        },
+        {
+          "word": "没",
+          "startTime": 6.64,
+          "endTime": 6.76
+        },
+        {
+          "word": "有",
+          "startTime": 6.76,
+          "endTime": 6.84
+        },
+        {
+          "word": "车",
+          "startTime": 6.84,
+          "endTime": 7.12
+        },
+        {
+          "word": "。",
+          "startTime": 7.12,
+          "endTime": 7.12
+        }
+      ]
+    },
+    {
+      "id": "sec_01a_02",
+      "section_id": "sec_01a",
+      "file": "video/public/audio/ep01/clips/sec_01a_02.mp3",
+      "duration_sec": 9.712,
+      "default_gap_after_sec": 0.95,
+      "text": "从西单出发，把开车一小时之内能到的地方全部圈起来，大约是八千九百平方公里，轻松越过了北京的市界。",
+      "words": [
+        {
+          "word": "从",
+          "startTime": 0.0,
+          "endTime": 0.272
+        },
+        {
+          "word": "西",
+          "startTime": 0.392,
+          "endTime": 0.472
+        },
+        {
+          "word": "单",
+          "startTime": 0.672,
+          "endTime": 0.712
+        },
+        {
+          "word": "出",
+          "startTime": 0.872,
+          "endTime": 1.072
+        },
+        {
+          "word": "发",
+          "startTime": 1.072,
+          "endTime": 1.272
+        },
+        {
+          "word": "，",
+          "startTime": 1.272,
+          "endTime": 1.272
+        },
+        {
+          "word": "把",
+          "startTime": 1.632,
+          "endTime": 1.832
+        },
+        {
+          "word": "开",
+          "startTime": 1.832,
+          "endTime": 2.032
+        },
+        {
+          "word": "车",
+          "startTime": 2.032,
+          "endTime": 2.232
+        },
+        {
+          "word": "一",
+          "startTime": 2.232,
+          "endTime": 2.392
+        },
+        {
+          "word": "小",
+          "startTime": 2.392,
+          "endTime": 2.472
+        },
+        {
+          "word": "时",
+          "startTime": 2.472,
+          "endTime": 2.632
+        },
+        {
+          "word": "之",
+          "startTime": 2.632,
+          "endTime": 2.792
+        },
+        {
+          "word": "内",
+          "startTime": 2.792,
+          "endTime": 2.912
+        },
+        {
+          "word": "能",
+          "startTime": 2.912,
+          "endTime": 3.112
+        },
+        {
+          "word": "到",
+          "startTime": 3.112,
+          "endTime": 3.312
+        },
+        {
+          "word": "的",
+          "startTime": 3.312,
+          "endTime": 3.432
+        },
+        {
+          "word": "地",
+          "startTime": 3.432,
+          "endTime": 3.552
+        },
+        {
+          "word": "方",
+          "startTime": 3.552,
+          "endTime": 3.752
+        },
+        {
+          "word": "全",
+          "startTime": 3.752,
+          "endTime": 3.872
+        },
+        {
+          "word": "部",
+          "startTime": 3.872,
+          "endTime": 3.992
+        },
+        {
+          "word": "圈",
+          "startTime": 4.032,
+          "endTime": 4.192
+        },
+        {
+          "word": "起",
+          "startTime": 4.312,
+          "endTime": 4.472
+        },
+        {
+          "word": "来",
+          "startTime": 4.472,
+          "endTime": 4.592
+        },
+        {
+          "word": "，",
+          "startTime": 4.592,
+          "endTime": 4.592
+        },
+        {
+          "word": "大",
+          "startTime": 5.152,
+          "endTime": 5.392
+        },
+        {
+          "word": "约",
+          "startTime": 5.392,
+          "endTime": 5.552
+        },
+        {
+          "word": "是",
+          "startTime": 5.552,
+          "endTime": 5.752
+        },
+        {
+          "word": "八",
+          "startTime": 5.752,
+          "endTime": 5.912
+        },
+        {
+          "word": "千",
+          "startTime": 5.912,
+          "endTime": 6.032
+        },
+        {
+          "word": "九",
+          "startTime": 6.032,
+          "endTime": 6.192
+        },
+        {
+          "word": "百",
+          "startTime": 6.192,
+          "endTime": 6.392
+        },
+        {
+          "word": "平",
+          "startTime": 6.432,
+          "endTime": 6.592
+        },
+        {
+          "word": "方",
+          "startTime": 6.632,
+          "endTime": 6.792
+        },
+        {
+          "word": "公",
+          "startTime": 6.832,
+          "endTime": 6.992
+        },
+        {
+          "word": "里",
+          "startTime": 6.992,
+          "endTime": 7.072
+        },
+        {
+          "word": "，",
+          "startTime": 7.072,
+          "endTime": 7.072
+        },
+        {
+          "word": "轻",
+          "startTime": 7.712,
+          "endTime": 7.912
+        },
+        {
+          "word": "松",
+          "startTime": 7.912,
+          "endTime": 8.072
+        },
+        {
+          "word": "越",
+          "startTime": 8.152,
+          "endTime": 8.312
+        },
+        {
+          "word": "过",
+          "startTime": 8.312,
+          "endTime": 8.512
+        },
+        {
+          "word": "了",
+          "startTime": 8.512,
+          "endTime": 8.632
+        },
+        {
+          "word": "北",
+          "startTime": 8.632,
+          "endTime": 8.792
+        },
+        {
+          "word": "京",
+          "startTime": 8.792,
+          "endTime": 8.952
+        },
+        {
+          "word": "的",
+          "startTime": 8.952,
+          "endTime": 9.072
+        },
+        {
+          "word": "市",
+          "startTime": 9.072,
+          "endTime": 9.192
+        },
+        {
+          "word": "界",
+          "startTime": 9.192,
+          "endTime": 9.312
+        },
+        {
+          "word": "。",
+          "startTime": 9.312,
+          "endTime": 9.312
+        }
+      ]
+    },
+    {
+      "id": "sec_01a_03",
+      "section_id": "sec_01a",
+      "file": "video/public/audio/ep01/clips/sec_01a_03.mp3",
+      "duration_sec": 4.672,
+      "default_gap_after_sec": 1.2,
+      "text": "这张图叫作等时圈，是用时间衡量的城市的边界。",
+      "words": [
+        {
+          "word": "这",
+          "startTime": 0.18,
+          "endTime": 0.38
+        },
+        {
+          "word": "张",
+          "startTime": 0.38,
+          "endTime": 0.54
+        },
+        {
+          "word": "图",
+          "startTime": 0.58,
+          "endTime": 0.78
+        },
+        {
+          "word": "叫",
+          "startTime": 0.82,
+          "endTime": 0.98
+        },
+        {
+          "word": "作",
+          "startTime": 0.98,
+          "endTime": 1.06
+        },
+        {
+          "word": "等",
+          "startTime": 1.1,
+          "endTime": 1.34
+        },
+        {
+          "word": "时",
+          "startTime": 1.42,
+          "endTime": 1.46
+        },
+        {
+          "word": "圈",
+          "startTime": 1.66,
+          "endTime": 1.9
+        },
+        {
+          "word": "，",
+          "startTime": 1.9,
+          "endTime": 1.9
+        },
+        {
+          "word": "是",
+          "startTime": 2.22,
+          "endTime": 2.42
+        },
+        {
+          "word": "用",
+          "startTime": 2.42,
+          "endTime": 2.62
+        },
+        {
+          "word": "时",
+          "startTime": 2.62,
+          "endTime": 2.78
+        },
+        {
+          "word": "间",
+          "startTime": 2.78,
+          "endTime": 2.94
+        },
+        {
+          "word": "衡",
+          "startTime": 2.98,
+          "endTime": 3.1
+        },
+        {
+          "word": "量",
+          "startTime": 3.18,
+          "endTime": 3.3
+        },
+        {
+          "word": "的",
+          "startTime": 3.3,
+          "endTime": 3.5
+        },
+        {
+          "word": "城",
+          "startTime": 3.5,
+          "endTime": 3.66
+        },
+        {
+          "word": "市",
+          "startTime": 3.66,
+          "endTime": 3.78
+        },
+        {
+          "word": "的",
+          "startTime": 3.78,
+          "endTime": 3.94
+        },
+        {
+          "word": "边",
+          "startTime": 3.94,
+          "endTime": 4.1
+        },
+        {
+          "word": "界",
+          "startTime": 4.14,
+          "endTime": 4.22
+        },
+        {
+          "word": "。",
+          "startTime": 4.22,
+          "endTime": 4.22
+        }
+      ]
+    },
+    {
+      "id": "sec_01b_01",
+      "section_id": "sec_01b",
+      "file": "video/public/audio/ep01/clips/sec_01b_01.mp3",
+      "duration_sec": 6.12,
+      "default_gap_after_sec": 0.72,
+      "text": "现在，时间换到下午五点，我们依然从这里出发，依然只开一小时。",
+      "words": [
+        {
+          "word": "现",
+          "startTime": 0.24,
+          "endTime": 0.48
+        },
+        {
+          "word": "在",
+          "startTime": 0.48,
+          "endTime": 0.68
+        },
+        {
+          "word": "，",
+          "startTime": 0.68,
+          "endTime": 0.68
+        },
+        {
+          "word": "时",
+          "startTime": 0.88,
+          "endTime": 1.04
+        },
+        {
+          "word": "间",
+          "startTime": 1.04,
+          "endTime": 1.2
+        },
+        {
+          "word": "换",
+          "startTime": 1.24,
+          "endTime": 1.44
+        },
+        {
+          "word": "到",
+          "startTime": 1.48,
+          "endTime": 1.64
+        },
+        {
+          "word": "下",
+          "startTime": 1.64,
+          "endTime": 1.84
+        },
+        {
+          "word": "午",
+          "startTime": 1.84,
+          "endTime": 2.04
+        },
+        {
+          "word": "五",
+          "startTime": 2.04,
+          "endTime": 2.24
+        },
+        {
+          "word": "点",
+          "startTime": 2.24,
+          "endTime": 2.52
+        },
+        {
+          "word": "，",
+          "startTime": 2.52,
+          "endTime": 2.52
+        },
+        {
+          "word": "我",
+          "startTime": 2.76,
+          "endTime": 2.96
+        },
+        {
+          "word": "们",
+          "startTime": 2.96,
+          "endTime": 3.04
+        },
+        {
+          "word": "依",
+          "startTime": 3.04,
+          "endTime": 3.2
+        },
+        {
+          "word": "然",
+          "startTime": 3.2,
+          "endTime": 3.36
+        },
+        {
+          "word": "从",
+          "startTime": 3.36,
+          "endTime": 3.52
+        },
+        {
+          "word": "这",
+          "startTime": 3.52,
+          "endTime": 3.64
+        },
+        {
+          "word": "里",
+          "startTime": 3.64,
+          "endTime": 3.76
+        },
+        {
+          "word": "出",
+          "startTime": 3.76,
+          "endTime": 4.0
+        },
+        {
+          "word": "发",
+          "startTime": 4.0,
+          "endTime": 4.24
+        },
+        {
+          "word": "，",
+          "startTime": 4.24,
+          "endTime": 4.24
+        },
+        {
+          "word": "依",
+          "startTime": 4.52,
+          "endTime": 4.68
+        },
+        {
+          "word": "然",
+          "startTime": 4.68,
+          "endTime": 4.8
+        },
+        {
+          "word": "只",
+          "startTime": 4.8,
+          "endTime": 4.96
+        },
+        {
+          "word": "开",
+          "startTime": 5.0,
+          "endTime": 5.2
+        },
+        {
+          "word": "一",
+          "startTime": 5.2,
+          "endTime": 5.32
+        },
+        {
+          "word": "小",
+          "startTime": 5.32,
+          "endTime": 5.44
+        },
+        {
+          "word": "时",
+          "startTime": 5.44,
+          "endTime": 5.6
+        },
+        {
+          "word": "。",
+          "startTime": 5.6,
+          "endTime": 5.6
+        }
+      ]
+    },
+    {
+      "id": "sec_01b_02",
+      "section_id": "sec_01b",
+      "file": "video/public/audio/ep01/clips/sec_01b_02.mp3",
+      "duration_sec": 7.485,
+      "default_gap_after_sec": 1.15,
+      "text": "而能到达的面积缩到了二百三十七平方公里，大约是凌晨的三十八分之一，连五环都摸不到。",
+      "words": [
+        {
+          "word": "而",
+          "startTime": 0.0,
+          "endTime": 0.32
+        },
+        {
+          "word": "能",
+          "startTime": 0.32,
+          "endTime": 0.52
+        },
+        {
+          "word": "到",
+          "startTime": 0.52,
+          "endTime": 0.68
+        },
+        {
+          "word": "达",
+          "startTime": 0.68,
+          "endTime": 0.84
+        },
+        {
+          "word": "的",
+          "startTime": 0.84,
+          "endTime": 0.96
+        },
+        {
+          "word": "面",
+          "startTime": 0.96,
+          "endTime": 1.16
+        },
+        {
+          "word": "积",
+          "startTime": 1.16,
+          "endTime": 1.28
+        },
+        {
+          "word": "缩",
+          "startTime": 1.44,
+          "endTime": 1.48
+        },
+        {
+          "word": "到",
+          "startTime": 1.64,
+          "endTime": 1.8
+        },
+        {
+          "word": "了",
+          "startTime": 1.8,
+          "endTime": 1.92
+        },
+        {
+          "word": "二",
+          "startTime": 1.92,
+          "endTime": 2.04
+        },
+        {
+          "word": "百",
+          "startTime": 2.04,
+          "endTime": 2.16
+        },
+        {
+          "word": "三",
+          "startTime": 2.16,
+          "endTime": 2.24
+        },
+        {
+          "word": "十",
+          "startTime": 2.24,
+          "endTime": 2.36
+        },
+        {
+          "word": "七",
+          "startTime": 2.36,
+          "endTime": 2.56
+        },
+        {
+          "word": "平",
+          "startTime": 2.6,
+          "endTime": 2.76
+        },
+        {
+          "word": "方",
+          "startTime": 2.8,
+          "endTime": 2.96
+        },
+        {
+          "word": "公",
+          "startTime": 3.04,
+          "endTime": 3.2
+        },
+        {
+          "word": "里",
+          "startTime": 3.2,
+          "endTime": 3.32
+        },
+        {
+          "word": "，",
+          "startTime": 3.32,
+          "endTime": 3.32
+        },
+        {
+          "word": "大",
+          "startTime": 3.68,
+          "endTime": 3.88
+        },
+        {
+          "word": "约",
+          "startTime": 3.88,
+          "endTime": 4.04
+        },
+        {
+          "word": "是",
+          "startTime": 4.04,
+          "endTime": 4.16
+        },
+        {
+          "word": "凌",
+          "startTime": 4.24,
+          "endTime": 4.4
+        },
+        {
+          "word": "晨",
+          "startTime": 4.48,
+          "endTime": 4.6
+        },
+        {
+          "word": "的",
+          "startTime": 4.68,
+          "endTime": 4.84
+        },
+        {
+          "word": "三",
+          "startTime": 4.84,
+          "endTime": 4.92
+        },
+        {
+          "word": "十",
+          "startTime": 4.92,
+          "endTime": 5.04
+        },
+        {
+          "word": "八",
+          "startTime": 5.04,
+          "endTime": 5.12
+        },
+        {
+          "word": "分",
+          "startTime": 5.12,
+          "endTime": 5.32
+        },
+        {
+          "word": "之",
+          "startTime": 5.32,
+          "endTime": 5.48
+        },
+        {
+          "word": "一",
+          "startTime": 5.48,
+          "endTime": 5.72
+        },
+        {
+          "word": "，",
+          "startTime": 5.72,
+          "endTime": 5.72
+        },
+        {
+          "word": "连",
+          "startTime": 5.88,
+          "endTime": 6.12
+        },
+        {
+          "word": "五",
+          "startTime": 6.2,
+          "endTime": 6.28
+        },
+        {
+          "word": "环",
+          "startTime": 6.4,
+          "endTime": 6.48
+        },
+        {
+          "word": "都",
+          "startTime": 6.64,
+          "endTime": 6.76
+        },
+        {
+          "word": "摸",
+          "startTime": 6.8,
+          "endTime": 6.96
+        },
+        {
+          "word": "不",
+          "startTime": 6.96,
+          "endTime": 7.08
+        },
+        {
+          "word": "到",
+          "startTime": 7.08,
+          "endTime": 7.2
+        },
+        {
+          "word": "。",
+          "startTime": 7.2,
+          "endTime": 7.2
+        }
+      ]
+    },
+    {
+      "id": "sec_01b_03",
+      "section_id": "sec_01b",
+      "file": "video/public/audio/ep01/clips/sec_01b_03.mp3",
+      "duration_sec": 6.58,
+      "default_gap_after_sec": 0.72,
+      "text": "北京地图上的空间边界是稳定的，但用时间画出来的这条边界，每个小时都在变。",
+      "words": [
+        {
+          "word": "北",
+          "startTime": 0.075,
+          "endTime": 0.275
+        },
+        {
+          "word": "京",
+          "startTime": 0.275,
+          "endTime": 0.475
+        },
+        {
+          "word": "地",
+          "startTime": 0.515,
+          "endTime": 0.675
+        },
+        {
+          "word": "图",
+          "startTime": 0.715,
+          "endTime": 0.875
+        },
+        {
+          "word": "上",
+          "startTime": 0.875,
+          "endTime": 1.075
+        },
+        {
+          "word": "的",
+          "startTime": 1.075,
+          "endTime": 1.155
+        },
+        {
+          "word": "空",
+          "startTime": 1.155,
+          "endTime": 1.275
+        },
+        {
+          "word": "间",
+          "startTime": 1.275,
+          "endTime": 1.435
+        },
+        {
+          "word": "边",
+          "startTime": 1.515,
+          "endTime": 1.635
+        },
+        {
+          "word": "界",
+          "startTime": 1.795,
+          "endTime": 1.875
+        },
+        {
+          "word": "是",
+          "startTime": 1.955,
+          "endTime": 2.115
+        },
+        {
+          "word": "稳",
+          "startTime": 2.115,
+          "endTime": 2.235
+        },
+        {
+          "word": "定",
+          "startTime": 2.235,
+          "endTime": 2.355
+        },
+        {
+          "word": "的",
+          "startTime": 2.355,
+          "endTime": 2.555
+        },
+        {
+          "word": "，",
+          "startTime": 2.555,
+          "endTime": 2.555
+        },
+        {
+          "word": "但",
+          "startTime": 2.875,
+          "endTime": 3.035
+        },
+        {
+          "word": "用",
+          "startTime": 3.155,
+          "endTime": 3.355
+        },
+        {
+          "word": "时",
+          "startTime": 3.355,
+          "endTime": 3.475
+        },
+        {
+          "word": "间",
+          "startTime": 3.475,
+          "endTime": 3.635
+        },
+        {
+          "word": "画",
+          "startTime": 3.715,
+          "endTime": 3.875
+        },
+        {
+          "word": "出",
+          "startTime": 3.875,
+          "endTime": 4.035
+        },
+        {
+          "word": "来",
+          "startTime": 4.035,
+          "endTime": 4.115
+        },
+        {
+          "word": "的",
+          "startTime": 4.115,
+          "endTime": 4.235
+        },
+        {
+          "word": "这",
+          "startTime": 4.235,
+          "endTime": 4.355
+        },
+        {
+          "word": "条",
+          "startTime": 4.355,
+          "endTime": 4.515
+        },
+        {
+          "word": "边",
+          "startTime": 4.515,
+          "endTime": 4.675
+        },
+        {
+          "word": "界",
+          "startTime": 4.835,
+          "endTime": 4.915
+        },
+        {
+          "word": "，",
+          "startTime": 4.915,
+          "endTime": 4.915
+        },
+        {
+          "word": "每",
+          "startTime": 5.355,
+          "endTime": 5.515
+        },
+        {
+          "word": "个",
+          "startTime": 5.515,
+          "endTime": 5.595
+        },
+        {
+          "word": "小",
+          "startTime": 5.595,
+          "endTime": 5.675
+        },
+        {
+          "word": "时",
+          "startTime": 5.675,
+          "endTime": 5.835
+        },
+        {
+          "word": "都",
+          "startTime": 5.835,
+          "endTime": 5.955
+        },
+        {
+          "word": "在",
+          "startTime": 5.955,
+          "endTime": 6.075
+        },
+        {
+          "word": "变",
+          "startTime": 6.155,
+          "endTime": 6.235
+        },
+        {
+          "word": "。",
+          "startTime": 6.235,
+          "endTime": 6.235
+        }
+      ]
+    },
+    {
+      "id": "sec_01b_04",
+      "section_id": "sec_01b",
+      "file": "video/public/audio/ep01/clips/sec_01b_04.mp3",
+      "duration_sec": 5.65,
+      "default_gap_after_sec": 1.2,
+      "text": "所以，或许我们可以说，晚高峰的北京缩小了三十倍。",
+      "words": [
+        {
+          "word": "所",
+          "startTime": 0.12,
+          "endTime": 0.38
+        },
+        {
+          "word": "以",
+          "startTime": 0.38,
+          "endTime": 0.65
+        },
+        {
+          "word": "，",
+          "startTime": 0.65,
+          "endTime": 0.65
+        },
+        {
+          "word": "或",
+          "startTime": 1.51,
+          "endTime": 1.67
+        },
+        {
+          "word": "许",
+          "startTime": 1.67,
+          "endTime": 1.83
+        },
+        {
+          "word": "我",
+          "startTime": 1.83,
+          "endTime": 1.95
+        },
+        {
+          "word": "们",
+          "startTime": 1.95,
+          "endTime": 2.03
+        },
+        {
+          "word": "可",
+          "startTime": 2.03,
+          "endTime": 2.11
+        },
+        {
+          "word": "以",
+          "startTime": 0.38,
+          "endTime": 0.65
+        },
+        {
+          "word": "说",
+          "startTime": 2.19,
+          "endTime": 2.51
+        },
+        {
+          "word": "，",
+          "startTime": 2.51,
+          "endTime": 2.51
+        },
+        {
+          "word": "晚",
+          "startTime": 2.75,
+          "endTime": 2.83
+        },
+        {
+          "word": "高",
+          "startTime": 3.03,
+          "endTime": 3.19
+        },
+        {
+          "word": "峰",
+          "startTime": 3.27,
+          "endTime": 3.35
+        },
+        {
+          "word": "的",
+          "startTime": 3.43,
+          "endTime": 3.59
+        },
+        {
+          "word": "北",
+          "startTime": 3.59,
+          "endTime": 3.75
+        },
+        {
+          "word": "京",
+          "startTime": 3.75,
+          "endTime": 3.95
+        },
+        {
+          "word": "缩",
+          "startTime": 4.41,
+          "endTime": 4.53
+        },
+        {
+          "word": "小",
+          "startTime": 4.65,
+          "endTime": 4.81
+        },
+        {
+          "word": "了",
+          "startTime": 4.81,
+          "endTime": 4.97
+        },
+        {
+          "word": "三",
+          "startTime": 4.97,
+          "endTime": 5.05
+        },
+        {
+          "word": "十",
+          "startTime": 5.05,
+          "endTime": 5.17
+        },
+        {
+          "word": "倍",
+          "startTime": 5.17,
+          "endTime": 5.33
+        },
+        {
+          "word": "。",
+          "startTime": 5.33,
+          "endTime": 5.33
+        }
+      ]
+    },
+    {
+      "id": "sec_02_01",
+      "section_id": "sec_02",
+      "file": "video/public/audio/ep01/clips/sec_02_01.mp3",
+      "duration_sec": 2.395,
+      "default_gap_after_sec": 0.95,
+      "text": "那如果把一整天连起来看呢？",
+      "words": [
+        {
+          "word": "那",
+          "startTime": 0.16,
+          "endTime": 0.36
+        },
+        {
+          "word": "如",
+          "startTime": 0.36,
+          "endTime": 0.48
+        },
+        {
+          "word": "果",
+          "startTime": 0.48,
+          "endTime": 0.6
+        },
+        {
+          "word": "把",
+          "startTime": 0.6,
+          "endTime": 0.76
+        },
+        {
+          "word": "一",
+          "startTime": 0.76,
+          "endTime": 0.92
+        },
+        {
+          "word": "整",
+          "startTime": 0.92,
+          "endTime": 1.04
+        },
+        {
+          "word": "天",
+          "startTime": 1.04,
+          "endTime": 1.24
+        },
+        {
+          "word": "连",
+          "startTime": 1.36,
+          "endTime": 1.44
+        },
+        {
+          "word": "起",
+          "startTime": 1.56,
+          "endTime": 1.68
+        },
+        {
+          "word": "来",
+          "startTime": 1.68,
+          "endTime": 1.8
+        },
+        {
+          "word": "看",
+          "startTime": 1.8,
+          "endTime": 1.96
+        },
+        {
+          "word": "呢",
+          "startTime": 1.96,
+          "endTime": 2.0
+        },
+        {
+          "word": "？",
+          "startTime": 2.0,
+          "endTime": 2.0
+        }
+      ]
+    },
+    {
+      "id": "sec_02_02",
+      "section_id": "sec_02",
+      "file": "video/public/audio/ep01/clips/sec_02_02.mp3",
+      "duration_sec": 4.07,
+      "default_gap_after_sec": 0.72,
+      "text": "中关村，这里聚集着成片的写字楼和高校。",
+      "words": [
+        {
+          "word": "中",
+          "startTime": 0.325,
+          "endTime": 0.445
+        },
+        {
+          "word": "关",
+          "startTime": 0.605,
+          "endTime": 0.685
+        },
+        {
+          "word": "村",
+          "startTime": 0.805,
+          "endTime": 1.085
+        },
+        {
+          "word": "，",
+          "startTime": 1.085,
+          "endTime": 1.085
+        },
+        {
+          "word": "这",
+          "startTime": 1.245,
+          "endTime": 1.365
+        },
+        {
+          "word": "里",
+          "startTime": 1.365,
+          "endTime": 1.525
+        },
+        {
+          "word": "聚",
+          "startTime": 1.565,
+          "endTime": 1.685
+        },
+        {
+          "word": "集",
+          "startTime": 1.765,
+          "endTime": 1.925
+        },
+        {
+          "word": "着",
+          "startTime": 1.925,
+          "endTime": 2.085
+        },
+        {
+          "word": "成",
+          "startTime": 2.085,
+          "endTime": 2.205
+        },
+        {
+          "word": "片",
+          "startTime": 2.325,
+          "endTime": 2.445
+        },
+        {
+          "word": "的",
+          "startTime": 2.445,
+          "endTime": 2.605
+        },
+        {
+          "word": "写",
+          "startTime": 2.605,
+          "endTime": 2.765
+        },
+        {
+          "word": "字",
+          "startTime": 2.805,
+          "endTime": 2.925
+        },
+        {
+          "word": "楼",
+          "startTime": 2.965,
+          "endTime": 3.165
+        },
+        {
+          "word": "和",
+          "startTime": 3.165,
+          "endTime": 3.325
+        },
+        {
+          "word": "高",
+          "startTime": 3.325,
+          "endTime": 3.485
+        },
+        {
+          "word": "校",
+          "startTime": 3.485,
+          "endTime": 3.605
+        },
+        {
+          "word": "。",
+          "startTime": 3.605,
+          "endTime": 3.605
+        }
+      ]
+    },
+    {
+      "id": "sec_02_03",
+      "section_id": "sec_02",
+      "file": "video/public/audio/ep01/clips/sec_02_03.mp3",
+      "duration_sec": 5.992,
+      "default_gap_after_sec": 0.72,
+      "text": "从清晨的第一班地铁，到深夜还亮着灯的格子间，它几乎从不真正停下来。",
+      "words": [
+        {
+          "word": "从",
+          "startTime": 0.0,
+          "endTime": 0.177
+        },
+        {
+          "word": "清",
+          "startTime": 0.257,
+          "endTime": 0.337
+        },
+        {
+          "word": "晨",
+          "startTime": 0.497,
+          "endTime": 0.617
+        },
+        {
+          "word": "的",
+          "startTime": 0.697,
+          "endTime": 0.817
+        },
+        {
+          "word": "第",
+          "startTime": 0.817,
+          "endTime": 0.897
+        },
+        {
+          "word": "一",
+          "startTime": 0.897,
+          "endTime": 1.017
+        },
+        {
+          "word": "班",
+          "startTime": 1.017,
+          "endTime": 1.137
+        },
+        {
+          "word": "地",
+          "startTime": 1.257,
+          "endTime": 1.457
+        },
+        {
+          "word": "铁",
+          "startTime": 1.457,
+          "endTime": 1.617
+        },
+        {
+          "word": "，",
+          "startTime": 1.617,
+          "endTime": 1.617
+        },
+        {
+          "word": "到",
+          "startTime": 1.777,
+          "endTime": 1.977
+        },
+        {
+          "word": "深",
+          "startTime": 2.017,
+          "endTime": 2.097
+        },
+        {
+          "word": "夜",
+          "startTime": 2.217,
+          "endTime": 2.297
+        },
+        {
+          "word": "还",
+          "startTime": 2.377,
+          "endTime": 2.537
+        },
+        {
+          "word": "亮",
+          "startTime": 2.577,
+          "endTime": 2.657
+        },
+        {
+          "word": "着",
+          "startTime": 2.697,
+          "endTime": 2.817
+        },
+        {
+          "word": "灯",
+          "startTime": 2.857,
+          "endTime": 3.017
+        },
+        {
+          "word": "的",
+          "startTime": 3.017,
+          "endTime": 3.137
+        },
+        {
+          "word": "格",
+          "startTime": 3.177,
+          "endTime": 3.257
+        },
+        {
+          "word": "子",
+          "startTime": 3.337,
+          "endTime": 3.417
+        },
+        {
+          "word": "间",
+          "startTime": 3.497,
+          "endTime": 3.577
+        },
+        {
+          "word": "，",
+          "startTime": 3.577,
+          "endTime": 3.577
+        },
+        {
+          "word": "它",
+          "startTime": 3.977,
+          "endTime": 4.257
+        },
+        {
+          "word": "几",
+          "startTime": 4.257,
+          "endTime": 4.377
+        },
+        {
+          "word": "乎",
+          "startTime": 4.377,
+          "endTime": 4.497
+        },
+        {
+          "word": "从",
+          "startTime": 4.537,
+          "endTime": 4.737
+        },
+        {
+          "word": "不",
+          "startTime": 4.737,
+          "endTime": 4.937
+        },
+        {
+          "word": "真",
+          "startTime": 4.937,
+          "endTime": 5.057
+        },
+        {
+          "word": "正",
+          "startTime": 5.057,
+          "endTime": 5.217
+        },
+        {
+          "word": "停",
+          "startTime": 5.257,
+          "endTime": 5.457
+        },
+        {
+          "word": "下",
+          "startTime": 5.457,
+          "endTime": 5.577
+        },
+        {
+          "word": "来",
+          "startTime": 5.577,
+          "endTime": 5.737
+        },
+        {
+          "word": "。",
+          "startTime": 5.737,
+          "endTime": 5.737
+        }
+      ]
+    },
+    {
+      "id": "sec_02_04",
+      "section_id": "sec_02",
+      "file": "video/public/audio/ep01/clips/sec_02_04.mp3",
+      "duration_sec": 5.44,
+      "default_gap_after_sec": 0.95,
+      "text": "我们把起点换到这里，固定一个小时车程，把这一天从头到尾放一遍。",
+      "words": [
+        {
+          "word": "我",
+          "startTime": 0.225,
+          "endTime": 0.385
+        },
+        {
+          "word": "们",
+          "startTime": 0.385,
+          "endTime": 0.465
+        },
+        {
+          "word": "把",
+          "startTime": 0.465,
+          "endTime": 0.625
+        },
+        {
+          "word": "起",
+          "startTime": 0.705,
+          "endTime": 0.785
+        },
+        {
+          "word": "点",
+          "startTime": 0.985,
+          "endTime": 1.105
+        },
+        {
+          "word": "换",
+          "startTime": 1.185,
+          "endTime": 1.385
+        },
+        {
+          "word": "到",
+          "startTime": 1.385,
+          "endTime": 1.545
+        },
+        {
+          "word": "这",
+          "startTime": 1.545,
+          "endTime": 1.665
+        },
+        {
+          "word": "里",
+          "startTime": 1.665,
+          "endTime": 1.785
+        },
+        {
+          "word": "，",
+          "startTime": 1.785,
+          "endTime": 1.785
+        },
+        {
+          "word": "固",
+          "startTime": 1.945,
+          "endTime": 2.105
+        },
+        {
+          "word": "定",
+          "startTime": 2.105,
+          "endTime": 2.305
+        },
+        {
+          "word": "一",
+          "startTime": 2.305,
+          "endTime": 2.425
+        },
+        {
+          "word": "个",
+          "startTime": 2.425,
+          "endTime": 2.505
+        },
+        {
+          "word": "小",
+          "startTime": 2.505,
+          "endTime": 2.625
+        },
+        {
+          "word": "时",
+          "startTime": 2.625,
+          "endTime": 2.745
+        },
+        {
+          "word": "车",
+          "startTime": 2.785,
+          "endTime": 2.985
+        },
+        {
+          "word": "程",
+          "startTime": 3.065,
+          "endTime": 3.145
+        },
+        {
+          "word": "，",
+          "startTime": 3.145,
+          "endTime": 3.145
+        },
+        {
+          "word": "把",
+          "startTime": 3.465,
+          "endTime": 3.665
+        },
+        {
+          "word": "这",
+          "startTime": 3.665,
+          "endTime": 3.785
+        },
+        {
+          "word": "一",
+          "startTime": 3.785,
+          "endTime": 3.905
+        },
+        {
+          "word": "天",
+          "startTime": 3.905,
+          "endTime": 4.145
+        },
+        {
+          "word": "从",
+          "startTime": 4.145,
+          "endTime": 4.345
+        },
+        {
+          "word": "头",
+          "startTime": 4.345,
+          "endTime": 4.505
+        },
+        {
+          "word": "到",
+          "startTime": 4.505,
+          "endTime": 4.665
+        },
+        {
+          "word": "尾",
+          "startTime": 4.705,
+          "endTime": 4.825
+        },
+        {
+          "word": "放",
+          "startTime": 4.865,
+          "endTime": 5.065
+        },
+        {
+          "word": "一",
+          "startTime": 5.065,
+          "endTime": 5.145
+        },
+        {
+          "word": "遍",
+          "startTime": 5.145,
+          "endTime": 5.265
+        },
+        {
+          "word": "。",
+          "startTime": 5.265,
+          "endTime": 5.265
+        }
+      ]
+    },
+    {
+      "id": "sec_02_05",
+      "section_id": "sec_02",
+      "file": "video/public/audio/ep01/clips/sec_02_05.mp3",
+      "duration_sec": 10.262,
+      "default_gap_after_sec": 1.2,
+      "text": "同样的路网，同样一辆车，在一天之内，一座城市的尺度反复地收缩、伸展，就像——城市在呼吸。",
+      "words": [
+        {
+          "word": "同",
+          "startTime": 0.43,
+          "endTime": 0.63
+        },
+        {
+          "word": "样",
+          "startTime": 0.63,
+          "endTime": 0.75
+        },
+        {
+          "word": "的",
+          "startTime": 0.75,
+          "endTime": 0.91
+        },
+        {
+          "word": "路",
+          "startTime": 0.95,
+          "endTime": 0.99
+        },
+        {
+          "word": "网",
+          "startTime": 1.23,
+          "endTime": 1.27
+        },
+        {
+          "word": "，",
+          "startTime": 1.27,
+          "endTime": 1.27
+        },
+        {
+          "word": "同",
+          "startTime": 1.51,
+          "endTime": 1.67
+        },
+        {
+          "word": "样",
+          "startTime": 1.67,
+          "endTime": 1.79
+        },
+        {
+          "word": "一",
+          "startTime": 1.79,
+          "endTime": 1.95
+        },
+        {
+          "word": "辆",
+          "startTime": 1.95,
+          "endTime": 2.19
+        },
+        {
+          "word": "车",
+          "startTime": 2.19,
+          "endTime": 2.39
+        },
+        {
+          "word": "，",
+          "startTime": 2.39,
+          "endTime": 2.39
+        },
+        {
+          "word": "在",
+          "startTime": 2.75,
+          "endTime": 2.99
+        },
+        {
+          "word": "一",
+          "startTime": 3.03,
+          "endTime": 3.11
+        },
+        {
+          "word": "天",
+          "startTime": 3.11,
+          "endTime": 3.27
+        },
+        {
+          "word": "之",
+          "startTime": 3.31,
+          "endTime": 3.43
+        },
+        {
+          "word": "内",
+          "startTime": 3.43,
+          "endTime": 3.59
+        },
+        {
+          "word": "，",
+          "startTime": 3.59,
+          "endTime": 3.59
+        },
+        {
+          "word": "一",
+          "startTime": 3.83,
+          "endTime": 4.03
+        },
+        {
+          "word": "座",
+          "startTime": 4.03,
+          "endTime": 4.19
+        },
+        {
+          "word": "城",
+          "startTime": 4.27,
+          "endTime": 4.39
+        },
+        {
+          "word": "市",
+          "startTime": 4.39,
+          "endTime": 4.51
+        },
+        {
+          "word": "的",
+          "startTime": 4.59,
+          "endTime": 4.71
+        },
+        {
+          "word": "尺",
+          "startTime": 4.75,
+          "endTime": 4.83
+        },
+        {
+          "word": "度",
+          "startTime": 4.95,
+          "endTime": 5.15
+        },
+        {
+          "word": "反",
+          "startTime": 5.23,
+          "endTime": 5.39
+        },
+        {
+          "word": "复",
+          "startTime": 5.39,
+          "endTime": 5.43
+        },
+        {
+          "word": "地",
+          "startTime": 5.43,
+          "endTime": 5.83
+        },
+        {
+          "word": "收",
+          "startTime": 5.83,
+          "endTime": 5.87
+        },
+        {
+          "word": "缩",
+          "startTime": 5.87,
+          "endTime": 6.03
+        },
+        {
+          "word": "、",
+          "startTime": 6.03,
+          "endTime": 6.03
+        },
+        {
+          "word": "伸",
+          "startTime": 6.23,
+          "endTime": 6.31
+        },
+        {
+          "word": "展",
+          "startTime": 6.43,
+          "endTime": 6.51
+        },
+        {
+          "word": "，",
+          "startTime": 6.51,
+          "endTime": 6.51
+        },
+        {
+          "word": "就",
+          "startTime": 7.39,
+          "endTime": 7.63
+        },
+        {
+          "word": "像",
+          "startTime": 7.63,
+          "endTime": 7.95
+        },
+        {
+          "word": "，",
+          "startTime": 7.95,
+          "endTime": 7.95
+        },
+        {
+          "word": "城",
+          "startTime": 8.19,
+          "endTime": 8.35
+        },
+        {
+          "word": "市",
+          "startTime": 8.35,
+          "endTime": 8.55
+        },
+        {
+          "word": "在",
+          "startTime": 8.63,
+          "endTime": 8.87
+        },
+        {
+          "word": "…",
+          "startTime": 8.87,
+          "endTime": 8.87
+        },
+        {
+          "word": "…",
+          "startTime": 8.87,
+          "endTime": 8.87
+        },
+        {
+          "word": "呼",
+          "startTime": 8.95,
+          "endTime": 8.99
+        },
+        {
+          "word": "吸",
+          "startTime": 9.35,
+          "endTime": 9.67
+        },
+        {
+          "word": "？",
+          "startTime": 9.67,
+          "endTime": 9.67
+        }
+      ]
+    },
+    {
+      "id": "sec_03a_01",
+      "section_id": "sec_03a",
+      "file": "video/public/audio/ep01/clips/sec_03a_01.mp3",
+      "duration_sec": 5.075,
+      "default_gap_after_sec": 0.72,
+      "text": "而在这座不断呼吸的城市里，距离似乎也变得不那么可靠了。",
+      "words": [
+        {
+          "word": "而",
+          "startTime": 0.04,
+          "endTime": 0.24
+        },
+        {
+          "word": "在",
+          "startTime": 0.24,
+          "endTime": 0.36
+        },
+        {
+          "word": "这",
+          "startTime": 0.36,
+          "endTime": 0.56
+        },
+        {
+          "word": "座",
+          "startTime": 0.56,
+          "endTime": 0.72
+        },
+        {
+          "word": "不",
+          "startTime": 0.8,
+          "endTime": 0.84
+        },
+        {
+          "word": "断",
+          "startTime": 0.84,
+          "endTime": 1.04
+        },
+        {
+          "word": "呼",
+          "startTime": 1.04,
+          "endTime": 1.24
+        },
+        {
+          "word": "吸",
+          "startTime": 1.24,
+          "endTime": 1.44
+        },
+        {
+          "word": "的",
+          "startTime": 1.44,
+          "endTime": 1.64
+        },
+        {
+          "word": "城",
+          "startTime": 1.64,
+          "endTime": 1.8
+        },
+        {
+          "word": "市",
+          "startTime": 1.8,
+          "endTime": 1.96
+        },
+        {
+          "word": "里",
+          "startTime": 2.04,
+          "endTime": 2.28
+        },
+        {
+          "word": "，",
+          "startTime": 2.28,
+          "endTime": 2.28
+        },
+        {
+          "word": "距",
+          "startTime": 2.48,
+          "endTime": 2.72
+        },
+        {
+          "word": "离",
+          "startTime": 2.72,
+          "endTime": 2.96
+        },
+        {
+          "word": "似",
+          "startTime": 3.04,
+          "endTime": 3.16
+        },
+        {
+          "word": "乎",
+          "startTime": 3.16,
+          "endTime": 3.28
+        },
+        {
+          "word": "也",
+          "startTime": 3.28,
+          "endTime": 3.4
+        },
+        {
+          "word": "变",
+          "startTime": 3.4,
+          "endTime": 3.56
+        },
+        {
+          "word": "得",
+          "startTime": 3.56,
+          "endTime": 3.68
+        },
+        {
+          "word": "不",
+          "startTime": 3.68,
+          "endTime": 3.8
+        },
+        {
+          "word": "那",
+          "startTime": 3.8,
+          "endTime": 3.88
+        },
+        {
+          "word": "么",
+          "startTime": 3.88,
+          "endTime": 3.96
+        },
+        {
+          "word": "可",
+          "startTime": 3.96,
+          "endTime": 4.08
+        },
+        {
+          "word": "靠",
+          "startTime": 4.16,
+          "endTime": 4.32
+        },
+        {
+          "word": "了",
+          "startTime": 4.36,
+          "endTime": 4.56
+        },
+        {
+          "word": "。",
+          "startTime": 4.56,
+          "endTime": 4.56
+        }
+      ]
+    },
+    {
+      "id": "sec_03a_02",
+      "section_id": "sec_03a",
+      "file": "video/public/audio/ep01/clips/sec_03a_02.mp3",
+      "duration_sec": 3.14,
+      "default_gap_after_sec": 1.15,
+      "text": "有些地方明明更远，却反而能更早抵达。",
+      "words": [
+        {
+          "word": "有",
+          "startTime": 0.0,
+          "endTime": 0.165
+        },
+        {
+          "word": "些",
+          "startTime": 0.165,
+          "endTime": 0.325
+        },
+        {
+          "word": "地",
+          "startTime": 0.325,
+          "endTime": 0.445
+        },
+        {
+          "word": "方",
+          "startTime": 0.445,
+          "endTime": 0.605
+        },
+        {
+          "word": "明",
+          "startTime": 0.645,
+          "endTime": 0.805
+        },
+        {
+          "word": "明",
+          "startTime": 0.845,
+          "endTime": 0.925
+        },
+        {
+          "word": "更",
+          "startTime": 0.925,
+          "endTime": 1.125
+        },
+        {
+          "word": "远",
+          "startTime": 1.125,
+          "endTime": 1.405
+        },
+        {
+          "word": "，",
+          "startTime": 1.405,
+          "endTime": 1.405
+        },
+        {
+          "word": "却",
+          "startTime": 1.525,
+          "endTime": 1.725
+        },
+        {
+          "word": "反",
+          "startTime": 1.725,
+          "endTime": 1.885
+        },
+        {
+          "word": "而",
+          "startTime": 1.885,
+          "endTime": 2.005
+        },
+        {
+          "word": "能",
+          "startTime": 2.005,
+          "endTime": 2.165
+        },
+        {
+          "word": "更",
+          "startTime": 2.165,
+          "endTime": 2.325
+        },
+        {
+          "word": "早",
+          "startTime": 2.325,
+          "endTime": 2.525
+        },
+        {
+          "word": "抵",
+          "startTime": 2.565,
+          "endTime": 2.725
+        },
+        {
+          "word": "达",
+          "startTime": 2.725,
+          "endTime": 2.845
+        },
+        {
+          "word": "。",
+          "startTime": 2.845,
+          "endTime": 2.845
+        }
+      ]
+    },
+    {
+      "id": "sec_03a_03",
+      "section_id": "sec_03a",
+      "file": "video/public/audio/ep01/clips/sec_03a_03.mp3",
+      "duration_sec": 4.452,
+      "default_gap_after_sec": 0.72,
+      "text": "早上八点的天通苑，人们陆续出门，赶着去上班。",
+      "words": [
+        {
+          "word": "早",
+          "startTime": 0.347,
+          "endTime": 0.587
+        },
+        {
+          "word": "上",
+          "startTime": 0.587,
+          "endTime": 0.747
+        },
+        {
+          "word": "八",
+          "startTime": 0.747,
+          "endTime": 0.907
+        },
+        {
+          "word": "点",
+          "startTime": 0.907,
+          "endTime": 1.067
+        },
+        {
+          "word": "的",
+          "startTime": 1.067,
+          "endTime": 1.187
+        },
+        {
+          "word": "天",
+          "startTime": 1.187,
+          "endTime": 1.387
+        },
+        {
+          "word": "通",
+          "startTime": 1.427,
+          "endTime": 1.547
+        },
+        {
+          "word": "苑",
+          "startTime": 1.667,
+          "endTime": 1.747
+        },
+        {
+          "word": "，",
+          "startTime": 1.747,
+          "endTime": 1.747
+        },
+        {
+          "word": "人",
+          "startTime": 2.067,
+          "endTime": 2.267
+        },
+        {
+          "word": "们",
+          "startTime": 2.267,
+          "endTime": 2.387
+        },
+        {
+          "word": "陆",
+          "startTime": 2.427,
+          "endTime": 2.587
+        },
+        {
+          "word": "续",
+          "startTime": 2.587,
+          "endTime": 2.787
+        },
+        {
+          "word": "出",
+          "startTime": 2.907,
+          "endTime": 3.067
+        },
+        {
+          "word": "门",
+          "startTime": 3.067,
+          "endTime": 3.267
+        },
+        {
+          "word": "，",
+          "startTime": 3.267,
+          "endTime": 3.267
+        },
+        {
+          "word": "赶",
+          "startTime": 3.387,
+          "endTime": 3.547
+        },
+        {
+          "word": "着",
+          "startTime": 3.547,
+          "endTime": 3.707
+        },
+        {
+          "word": "去",
+          "startTime": 3.707,
+          "endTime": 3.867
+        },
+        {
+          "word": "上",
+          "startTime": 3.867,
+          "endTime": 3.987
+        },
+        {
+          "word": "班",
+          "startTime": 3.987,
+          "endTime": 4.147
+        },
+        {
+          "word": "。",
+          "startTime": 4.147,
+          "endTime": 4.147
+        }
+      ]
+    },
+    {
+      "id": "sec_03a_04",
+      "section_id": "sec_03a",
+      "file": "video/public/audio/ep01/clips/sec_03a_04.mp3",
+      "duration_sec": 14.597,
+      "default_gap_after_sec": 1.2,
+      "text": "开车二十分钟，沿着立汤路、安立路一线，往北已经窜到了十一公里外的小汤山，而往南则停留在六公里外的奥森南园，就像流动的液体，顺着城市的血管往外伸展。",
+      "words": [
+        {
+          "word": "开",
+          "startTime": 0.265,
+          "endTime": 0.505
+        },
+        {
+          "word": "车",
+          "startTime": 0.505,
+          "endTime": 0.745
+        },
+        {
+          "word": "二",
+          "startTime": 0.745,
+          "endTime": 0.905
+        },
+        {
+          "word": "十",
+          "startTime": 0.905,
+          "endTime": 0.985
+        },
+        {
+          "word": "分",
+          "startTime": 0.985,
+          "endTime": 1.105
+        },
+        {
+          "word": "钟",
+          "startTime": 1.105,
+          "endTime": 1.225
+        },
+        {
+          "word": "，",
+          "startTime": 1.225,
+          "endTime": 1.225
+        },
+        {
+          "word": "沿",
+          "startTime": 1.665,
+          "endTime": 1.785
+        },
+        {
+          "word": "着",
+          "startTime": 1.825,
+          "endTime": 1.985
+        },
+        {
+          "word": "立",
+          "startTime": 2.065,
+          "endTime": 2.105
+        },
+        {
+          "word": "汤",
+          "startTime": 2.265,
+          "endTime": 2.425
+        },
+        {
+          "word": "路",
+          "startTime": 2.545,
+          "endTime": 2.625
+        },
+        {
+          "word": "、",
+          "startTime": 2.625,
+          "endTime": 2.625
+        },
+        {
+          "word": "安",
+          "startTime": 2.825,
+          "endTime": 3.025
+        },
+        {
+          "word": "立",
+          "startTime": 3.105,
+          "endTime": 3.145
+        },
+        {
+          "word": "路",
+          "startTime": 3.345,
+          "endTime": 3.385
+        },
+        {
+          "word": "一",
+          "startTime": 3.505,
+          "endTime": 3.625
+        },
+        {
+          "word": "线",
+          "startTime": 3.745,
+          "endTime": 3.785
+        },
+        {
+          "word": "，",
+          "startTime": 3.785,
+          "endTime": 3.785
+        },
+        {
+          "word": "往",
+          "startTime": 4.225,
+          "endTime": 4.305
+        },
+        {
+          "word": "北",
+          "startTime": 4.465,
+          "endTime": 4.585
+        },
+        {
+          "word": "已",
+          "startTime": 4.705,
+          "endTime": 4.825
+        },
+        {
+          "word": "经",
+          "startTime": 4.825,
+          "endTime": 4.905
+        },
+        {
+          "word": "窜",
+          "startTime": 4.985,
+          "endTime": 5.025
+        },
+        {
+          "word": "到",
+          "startTime": 5.105,
+          "endTime": 5.265
+        },
+        {
+          "word": "了",
+          "startTime": 5.265,
+          "endTime": 5.385
+        },
+        {
+          "word": "十",
+          "startTime": 5.385,
+          "endTime": 5.505
+        },
+        {
+          "word": "一",
+          "startTime": 5.505,
+          "endTime": 5.665
+        },
+        {
+          "word": "公",
+          "startTime": 5.665,
+          "endTime": 5.825
+        },
+        {
+          "word": "里",
+          "startTime": 5.825,
+          "endTime": 5.945
+        },
+        {
+          "word": "外",
+          "startTime": 5.945,
+          "endTime": 6.105
+        },
+        {
+          "word": "的",
+          "startTime": 6.105,
+          "endTime": 6.225
+        },
+        {
+          "word": "小",
+          "startTime": 6.225,
+          "endTime": 6.385
+        },
+        {
+          "word": "汤",
+          "startTime": 6.425,
+          "endTime": 6.505
+        },
+        {
+          "word": "山",
+          "startTime": 6.625,
+          "endTime": 6.745
+        },
+        {
+          "word": "，",
+          "startTime": 6.745,
+          "endTime": 6.745
+        },
+        {
+          "word": "而",
+          "startTime": 7.175,
+          "endTime": 7.415
+        },
+        {
+          "word": "往",
+          "startTime": 7.495,
+          "endTime": 7.575
+        },
+        {
+          "word": "南",
+          "startTime": 7.735,
+          "endTime": 7.815
+        },
+        {
+          "word": "则",
+          "startTime": 8.015,
+          "endTime": 8.215
+        },
+        {
+          "word": "停",
+          "startTime": 8.215,
+          "endTime": 8.415
+        },
+        {
+          "word": "留",
+          "startTime": 8.415,
+          "endTime": 8.575
+        },
+        {
+          "word": "在",
+          "startTime": 8.575,
+          "endTime": 8.735
+        },
+        {
+          "word": "六",
+          "startTime": 8.735,
+          "endTime": 8.895
+        },
+        {
+          "word": "公",
+          "startTime": 8.895,
+          "endTime": 9.055
+        },
+        {
+          "word": "里",
+          "startTime": 9.055,
+          "endTime": 9.215
+        },
+        {
+          "word": "外",
+          "startTime": 9.215,
+          "endTime": 9.375
+        },
+        {
+          "word": "的",
+          "startTime": 9.375,
+          "endTime": 9.495
+        },
+        {
+          "word": "奥",
+          "startTime": 9.495,
+          "endTime": 9.575
+        },
+        {
+          "word": "森",
+          "startTime": 9.695,
+          "endTime": 9.775
+        },
+        {
+          "word": "南",
+          "startTime": 9.935,
+          "endTime": 10.015
+        },
+        {
+          "word": "园",
+          "startTime": 10.175,
+          "endTime": 10.215
+        },
+        {
+          "word": "，",
+          "startTime": 10.215,
+          "endTime": 10.215
+        },
+        {
+          "word": "就",
+          "startTime": 10.655,
+          "endTime": 10.855
+        },
+        {
+          "word": "像",
+          "startTime": 10.855,
+          "endTime": 11.015
+        },
+        {
+          "word": "流",
+          "startTime": 11.055,
+          "endTime": 11.255
+        },
+        {
+          "word": "动",
+          "startTime": 11.255,
+          "endTime": 11.375
+        },
+        {
+          "word": "的",
+          "startTime": 11.375,
+          "endTime": 11.575
+        },
+        {
+          "word": "液",
+          "startTime": 11.575,
+          "endTime": 11.775
+        },
+        {
+          "word": "体",
+          "startTime": 11.775,
+          "endTime": 12.055
+        },
+        {
+          "word": "，",
+          "startTime": 12.055,
+          "endTime": 12.055
+        },
+        {
+          "word": "顺",
+          "startTime": 12.215,
+          "endTime": 12.415
+        },
+        {
+          "word": "着",
+          "startTime": 12.415,
+          "endTime": 12.535
+        },
+        {
+          "word": "城",
+          "startTime": 12.615,
+          "endTime": 12.775
+        },
+        {
+          "word": "市",
+          "startTime": 12.775,
+          "endTime": 12.855
+        },
+        {
+          "word": "的",
+          "startTime": 12.935,
+          "endTime": 13.095
+        },
+        {
+          "word": "血",
+          "startTime": 13.095,
+          "endTime": 13.295
+        },
+        {
+          "word": "管",
+          "startTime": 13.295,
+          "endTime": 13.455
+        },
+        {
+          "word": "往",
+          "startTime": 13.535,
+          "endTime": 13.655
+        },
+        {
+          "word": "外",
+          "startTime": 13.655,
+          "endTime": 13.815
+        },
+        {
+          "word": "伸",
+          "startTime": 13.855,
+          "endTime": 13.935
+        },
+        {
+          "word": "展",
+          "startTime": 14.015,
+          "endTime": 14.095
+        },
+        {
+          "word": "。",
+          "startTime": 14.095,
+          "endTime": 14.095
+        }
+      ]
+    },
+    {
+      "id": "sec_03b_01",
+      "section_id": "sec_03b",
+      "file": "video/public/audio/ep01/clips/sec_03b_01.mp3",
+      "duration_sec": 10.61,
+      "default_gap_after_sec": 0.72,
+      "text": "开车三十五分钟，等时圈在北部完全伸展开来，往西北能到沙河，往东能到首都机场，而南侧则堪堪触及四环。",
+      "words": [
+        {
+          "word": "开",
+          "startTime": 0.08,
+          "endTime": 0.32
+        },
+        {
+          "word": "车",
+          "startTime": 0.32,
+          "endTime": 0.52
+        },
+        {
+          "word": "三",
+          "startTime": 0.56,
+          "endTime": 0.68
+        },
+        {
+          "word": "十",
+          "startTime": 0.68,
+          "endTime": 0.8
+        },
+        {
+          "word": "五",
+          "startTime": 0.8,
+          "endTime": 0.92
+        },
+        {
+          "word": "分",
+          "startTime": 0.92,
+          "endTime": 1.08
+        },
+        {
+          "word": "钟",
+          "startTime": 1.08,
+          "endTime": 1.28
+        },
+        {
+          "word": "，",
+          "startTime": 1.28,
+          "endTime": 1.28
+        },
+        {
+          "word": "等",
+          "startTime": 1.44,
+          "endTime": 1.72
+        },
+        {
+          "word": "时",
+          "startTime": 1.84,
+          "endTime": 1.92
+        },
+        {
+          "word": "圈",
+          "startTime": 2.08,
+          "endTime": 2.28
+        },
+        {
+          "word": "在",
+          "startTime": 2.36,
+          "endTime": 2.52
+        },
+        {
+          "word": "北",
+          "startTime": 2.52,
+          "endTime": 2.72
+        },
+        {
+          "word": "部",
+          "startTime": 2.72,
+          "endTime": 2.92
+        },
+        {
+          "word": "完",
+          "startTime": 3.0,
+          "endTime": 3.12
+        },
+        {
+          "word": "全",
+          "startTime": 3.12,
+          "endTime": 3.24
+        },
+        {
+          "word": "伸",
+          "startTime": 3.32,
+          "endTime": 3.44
+        },
+        {
+          "word": "展",
+          "startTime": 3.52,
+          "endTime": 3.72
+        },
+        {
+          "word": "开",
+          "startTime": 3.72,
+          "endTime": 3.92
+        },
+        {
+          "word": "来",
+          "startTime": 3.92,
+          "endTime": 4.08
+        },
+        {
+          "word": "，",
+          "startTime": 4.08,
+          "endTime": 4.08
+        },
+        {
+          "word": "往",
+          "startTime": 4.48,
+          "endTime": 4.68
+        },
+        {
+          "word": "西",
+          "startTime": 4.8,
+          "endTime": 4.88
+        },
+        {
+          "word": "北",
+          "startTime": 5.0,
+          "endTime": 5.2
+        },
+        {
+          "word": "能",
+          "startTime": 5.2,
+          "endTime": 5.36
+        },
+        {
+          "word": "到",
+          "startTime": 5.36,
+          "endTime": 5.52
+        },
+        {
+          "word": "沙",
+          "startTime": 5.6,
+          "endTime": 5.68
+        },
+        {
+          "word": "河",
+          "startTime": 5.88,
+          "endTime": 5.96
+        },
+        {
+          "word": "，",
+          "startTime": 5.96,
+          "endTime": 5.96
+        },
+        {
+          "word": "往",
+          "startTime": 6.44,
+          "endTime": 6.52
+        },
+        {
+          "word": "东",
+          "startTime": 6.64,
+          "endTime": 6.84
+        },
+        {
+          "word": "能",
+          "startTime": 6.84,
+          "endTime": 7.0
+        },
+        {
+          "word": "到",
+          "startTime": 7.0,
+          "endTime": 7.16
+        },
+        {
+          "word": "首",
+          "startTime": 7.16,
+          "endTime": 7.28
+        },
+        {
+          "word": "都",
+          "startTime": 7.28,
+          "endTime": 7.48
+        },
+        {
+          "word": "机",
+          "startTime": 7.6,
+          "endTime": 7.8
+        },
+        {
+          "word": "场",
+          "startTime": 7.8,
+          "endTime": 7.92
+        },
+        {
+          "word": "，",
+          "startTime": 7.92,
+          "endTime": 7.92
+        },
+        {
+          "word": "而",
+          "startTime": 8.24,
+          "endTime": 8.48
+        },
+        {
+          "word": "南",
+          "startTime": 8.56,
+          "endTime": 8.68
+        },
+        {
+          "word": "侧",
+          "startTime": 8.8,
+          "endTime": 8.88
+        },
+        {
+          "word": "则",
+          "startTime": 9.0,
+          "endTime": 9.16
+        },
+        {
+          "word": "堪",
+          "startTime": 9.24,
+          "endTime": 9.32
+        },
+        {
+          "word": "堪",
+          "startTime": 9.4,
+          "endTime": 9.48
+        },
+        {
+          "word": "触",
+          "startTime": 9.56,
+          "endTime": 9.68
+        },
+        {
+          "word": "及",
+          "startTime": 9.8,
+          "endTime": 9.88
+        },
+        {
+          "word": "四",
+          "startTime": 10.04,
+          "endTime": 10.08
+        },
+        {
+          "word": "环",
+          "startTime": 10.24,
+          "endTime": 10.28
+        },
+        {
+          "word": "。",
+          "startTime": 10.28,
+          "endTime": 10.28
+        }
+      ]
+    },
+    {
+      "id": "sec_03b_02",
+      "section_id": "sec_03b",
+      "file": "video/public/audio/ep01/clips/sec_03b_02.mp3",
+      "duration_sec": 7.89,
+      "default_gap_after_sec": 1.15,
+      "text": "开车六十分钟，它已经沿着五环把北京城绕了大半圈，可在中心城区，依旧举步维艰。",
+      "words": [
+        {
+          "word": "开",
+          "startTime": 0.35,
+          "endTime": 0.63
+        },
+        {
+          "word": "车",
+          "startTime": 0.63,
+          "endTime": 0.83
+        },
+        {
+          "word": "六",
+          "startTime": 0.83,
+          "endTime": 0.99
+        },
+        {
+          "word": "十",
+          "startTime": 0.99,
+          "endTime": 1.11
+        },
+        {
+          "word": "分",
+          "startTime": 1.11,
+          "endTime": 1.23
+        },
+        {
+          "word": "钟",
+          "startTime": 1.23,
+          "endTime": 1.39
+        },
+        {
+          "word": "，",
+          "startTime": 1.39,
+          "endTime": 1.39
+        },
+        {
+          "word": "它",
+          "startTime": 1.71,
+          "endTime": 1.95
+        },
+        {
+          "word": "已",
+          "startTime": 1.95,
+          "endTime": 2.03
+        },
+        {
+          "word": "经",
+          "startTime": 2.03,
+          "endTime": 2.11
+        },
+        {
+          "word": "沿",
+          "startTime": 2.19,
+          "endTime": 2.27
+        },
+        {
+          "word": "着",
+          "startTime": 2.35,
+          "endTime": 2.47
+        },
+        {
+          "word": "五",
+          "startTime": 2.55,
+          "endTime": 2.63
+        },
+        {
+          "word": "环",
+          "startTime": 2.75,
+          "endTime": 2.83
+        },
+        {
+          "word": "把",
+          "startTime": 2.99,
+          "endTime": 3.15
+        },
+        {
+          "word": "北",
+          "startTime": 3.15,
+          "endTime": 3.35
+        },
+        {
+          "word": "京",
+          "startTime": 3.35,
+          "endTime": 3.55
+        },
+        {
+          "word": "城",
+          "startTime": 3.59,
+          "endTime": 3.67
+        },
+        {
+          "word": "绕",
+          "startTime": 3.87,
+          "endTime": 4.03
+        },
+        {
+          "word": "了",
+          "startTime": 4.03,
+          "endTime": 4.15
+        },
+        {
+          "word": "大",
+          "startTime": 4.15,
+          "endTime": 4.31
+        },
+        {
+          "word": "半",
+          "startTime": 4.31,
+          "endTime": 4.43
+        },
+        {
+          "word": "圈",
+          "startTime": 4.43,
+          "endTime": 4.63
+        },
+        {
+          "word": "，",
+          "startTime": 4.63,
+          "endTime": 4.63
+        },
+        {
+          "word": "可",
+          "startTime": 4.95,
+          "endTime": 5.23
+        },
+        {
+          "word": "在",
+          "startTime": 5.23,
+          "endTime": 5.39
+        },
+        {
+          "word": "中",
+          "startTime": 5.39,
+          "endTime": 5.59
+        },
+        {
+          "word": "心",
+          "startTime": 5.59,
+          "endTime": 5.71
+        },
+        {
+          "word": "城",
+          "startTime": 5.87,
+          "endTime": 5.99
+        },
+        {
+          "word": "区",
+          "startTime": 6.11,
+          "endTime": 6.31
+        },
+        {
+          "word": "，",
+          "startTime": 6.31,
+          "endTime": 6.31
+        },
+        {
+          "word": "依",
+          "startTime": 6.51,
+          "endTime": 6.67
+        },
+        {
+          "word": "旧",
+          "startTime": 6.67,
+          "endTime": 6.79
+        },
+        {
+          "word": "举",
+          "startTime": 6.87,
+          "endTime": 6.99
+        },
+        {
+          "word": "步",
+          "startTime": 7.11,
+          "endTime": 7.23
+        },
+        {
+          "word": "维",
+          "startTime": 7.27,
+          "endTime": 7.39
+        },
+        {
+          "word": "艰",
+          "startTime": 7.51,
+          "endTime": 7.59
+        },
+        {
+          "word": "。",
+          "startTime": 7.59,
+          "endTime": 7.59
+        }
+      ]
+    },
+    {
+      "id": "sec_03b_03",
+      "section_id": "sec_03b",
+      "file": "video/public/audio/ep01/clips/sec_03b_03.mp3",
+      "duration_sec": 4.615,
+      "default_gap_after_sec": 0.72,
+      "text": "对于住在天通苑的人而言，这或许是再熟悉不过的日常。",
+      "words": [
+        {
+          "word": "对",
+          "startTime": 0.26,
+          "endTime": 0.46
+        },
+        {
+          "word": "于",
+          "startTime": 0.46,
+          "endTime": 0.58
+        },
+        {
+          "word": "住",
+          "startTime": 0.66,
+          "endTime": 0.78
+        },
+        {
+          "word": "在",
+          "startTime": 0.78,
+          "endTime": 0.94
+        },
+        {
+          "word": "天",
+          "startTime": 0.94,
+          "endTime": 1.1
+        },
+        {
+          "word": "通",
+          "startTime": 1.18,
+          "endTime": 1.26
+        },
+        {
+          "word": "苑",
+          "startTime": 1.38,
+          "endTime": 1.46
+        },
+        {
+          "word": "的",
+          "startTime": 1.58,
+          "endTime": 1.74
+        },
+        {
+          "word": "人",
+          "startTime": 1.74,
+          "endTime": 1.9
+        },
+        {
+          "word": "而",
+          "startTime": 1.9,
+          "endTime": 2.02
+        },
+        {
+          "word": "言",
+          "startTime": 2.02,
+          "endTime": 2.14
+        },
+        {
+          "word": "，",
+          "startTime": 2.14,
+          "endTime": 2.14
+        },
+        {
+          "word": "这",
+          "startTime": 2.42,
+          "endTime": 2.66
+        },
+        {
+          "word": "或",
+          "startTime": 2.66,
+          "endTime": 2.78
+        },
+        {
+          "word": "许",
+          "startTime": 2.78,
+          "endTime": 2.9
+        },
+        {
+          "word": "是",
+          "startTime": 2.9,
+          "endTime": 3.02
+        },
+        {
+          "word": "再",
+          "startTime": 3.02,
+          "endTime": 3.26
+        },
+        {
+          "word": "熟",
+          "startTime": 3.26,
+          "endTime": 3.46
+        },
+        {
+          "word": "悉",
+          "startTime": 3.46,
+          "endTime": 3.62
+        },
+        {
+          "word": "不",
+          "startTime": 3.66,
+          "endTime": 3.78
+        },
+        {
+          "word": "过",
+          "startTime": 3.78,
+          "endTime": 3.9
+        },
+        {
+          "word": "的",
+          "startTime": 3.9,
+          "endTime": 4.06
+        },
+        {
+          "word": "日",
+          "startTime": 4.06,
+          "endTime": 4.18
+        },
+        {
+          "word": "常",
+          "startTime": 4.18,
+          "endTime": 4.3
+        },
+        {
+          "word": "。",
+          "startTime": 4.3,
+          "endTime": 4.3
+        }
+      ]
+    },
+    {
+      "id": "sec_03b_04",
+      "section_id": "sec_03b",
+      "file": "video/public/audio/ep01/clips/sec_03b_04.mp3",
+      "duration_sec": 5.157,
+      "default_gap_after_sec": 1.2,
+      "text": "地图上看起来近在咫尺的地方，却要花上大半个早晨才能抵达。",
+      "words": [
+        {
+          "word": "地",
+          "startTime": 0.336,
+          "endTime": 0.536
+        },
+        {
+          "word": "图",
+          "startTime": 0.536,
+          "endTime": 0.736
+        },
+        {
+          "word": "上",
+          "startTime": 0.736,
+          "endTime": 0.936
+        },
+        {
+          "word": "看",
+          "startTime": 0.936,
+          "endTime": 1.056
+        },
+        {
+          "word": "起",
+          "startTime": 1.056,
+          "endTime": 1.176
+        },
+        {
+          "word": "来",
+          "startTime": 1.176,
+          "endTime": 1.256
+        },
+        {
+          "word": "近",
+          "startTime": 1.336,
+          "endTime": 1.416
+        },
+        {
+          "word": "在",
+          "startTime": 1.496,
+          "endTime": 1.656
+        },
+        {
+          "word": "咫",
+          "startTime": 1.736,
+          "endTime": 1.776
+        },
+        {
+          "word": "尺",
+          "startTime": 1.976,
+          "endTime": 2.056
+        },
+        {
+          "word": "的",
+          "startTime": 2.176,
+          "endTime": 2.296
+        },
+        {
+          "word": "地",
+          "startTime": 2.296,
+          "endTime": 2.376
+        },
+        {
+          "word": "方",
+          "startTime": 2.376,
+          "endTime": 2.576
+        },
+        {
+          "word": "，",
+          "startTime": 2.576,
+          "endTime": 2.576
+        },
+        {
+          "word": "却",
+          "startTime": 2.656,
+          "endTime": 2.856
+        },
+        {
+          "word": "要",
+          "startTime": 2.856,
+          "endTime": 3.016
+        },
+        {
+          "word": "花",
+          "startTime": 3.016,
+          "endTime": 3.216
+        },
+        {
+          "word": "上",
+          "startTime": 3.216,
+          "endTime": 3.376
+        },
+        {
+          "word": "大",
+          "startTime": 3.376,
+          "endTime": 3.536
+        },
+        {
+          "word": "半",
+          "startTime": 3.536,
+          "endTime": 3.656
+        },
+        {
+          "word": "个",
+          "startTime": 3.656,
+          "endTime": 3.776
+        },
+        {
+          "word": "早",
+          "startTime": 3.816,
+          "endTime": 3.976
+        },
+        {
+          "word": "晨",
+          "startTime": 4.056,
+          "endTime": 4.136
+        },
+        {
+          "word": "才",
+          "startTime": 4.256,
+          "endTime": 4.376
+        },
+        {
+          "word": "能",
+          "startTime": 4.376,
+          "endTime": 4.456
+        },
+        {
+          "word": "抵",
+          "startTime": 4.456,
+          "endTime": 4.616
+        },
+        {
+          "word": "达",
+          "startTime": 4.616,
+          "endTime": 4.736
+        },
+        {
+          "word": "。",
+          "startTime": 4.736,
+          "endTime": 4.736
+        }
+      ]
+    },
+    {
+      "id": "sec_04a_01",
+      "section_id": "sec_04a",
+      "file": "video/public/audio/ep01/clips/sec_04a_01.mp3",
+      "duration_sec": 9.696,
+      "default_gap_after_sec": 0.95,
+      "text": "到了晚上，写字楼里的灯光陆续熄灭，人们从国贸、望京、金融街出发，奔向散落在城市各处的家。",
+      "words": [
+        {
+          "word": "到",
+          "startTime": 0.12,
+          "endTime": 0.32
+        },
+        {
+          "word": "了",
+          "startTime": 0.32,
+          "endTime": 0.44
+        },
+        {
+          "word": "晚",
+          "startTime": 0.44,
+          "endTime": 0.6
+        },
+        {
+          "word": "上",
+          "startTime": 0.6,
+          "endTime": 0.84
+        },
+        {
+          "word": "，",
+          "startTime": 0.84,
+          "endTime": 0.84
+        },
+        {
+          "word": "写",
+          "startTime": 1,
+          "endTime": 1.16
+        },
+        {
+          "word": "字",
+          "startTime": 1.32,
+          "endTime": 1.36
+        },
+        {
+          "word": "楼",
+          "startTime": 1.48,
+          "endTime": 1.64
+        },
+        {
+          "word": "里",
+          "startTime": 1.72,
+          "endTime": 1.84
+        },
+        {
+          "word": "的",
+          "startTime": 1.84,
+          "endTime": 1.96
+        },
+        {
+          "word": "灯",
+          "startTime": 1.96,
+          "endTime": 2.08
+        },
+        {
+          "word": "光",
+          "startTime": 2.08,
+          "endTime": 2.28
+        },
+        {
+          "word": "陆",
+          "startTime": 2.36,
+          "endTime": 2.48
+        },
+        {
+          "word": "续",
+          "startTime": 2.56,
+          "endTime": 2.68
+        },
+        {
+          "word": "熄",
+          "startTime": 2.84,
+          "endTime": 2.88
+        },
+        {
+          "word": "灭",
+          "startTime": 3.04,
+          "endTime": 3.12
+        },
+        {
+          "word": "，",
+          "startTime": 3.12,
+          "endTime": 3.12
+        },
+        {
+          "word": "人",
+          "startTime": 3.5600417,
+          "endTime": 3.7600417
+        },
+        {
+          "word": "们",
+          "startTime": 3.7600417,
+          "endTime": 3.9200416
+        },
+        {
+          "word": "从",
+          "startTime": 3.9200416,
+          "endTime": 4.1200414
+        },
+        {
+          "word": "国",
+          "startTime": 4.1200414,
+          "endTime": 4.4000416
+        },
+        {
+          "word": "贸",
+          "startTime": 4.4800415,
+          "endTime": 4.5600414
+        },
+        {
+          "word": "、",
+          "startTime": 4.5600414,
+          "endTime": 4.5600414
+        },
+        {
+          "word": "望",
+          "startTime": 4.8800416,
+          "endTime": 4.9200416
+        },
+        {
+          "word": "京",
+          "startTime": 5.160042,
+          "endTime": 5.200042
+        },
+        {
+          "word": "、",
+          "startTime": 5.200042,
+          "endTime": 5.200042
+        },
+        {
+          "word": "金",
+          "startTime": 5.4800415,
+          "endTime": 5.6800413
+        },
+        {
+          "word": "融",
+          "startTime": 5.6800413,
+          "endTime": 5.8400416
+        },
+        {
+          "word": "街",
+          "startTime": 6.0000415,
+          "endTime": 6.080042
+        },
+        {
+          "word": "出",
+          "startTime": 6.2400417,
+          "endTime": 6.4000416
+        },
+        {
+          "word": "发",
+          "startTime": 6.4000416,
+          "endTime": 6.5200415
+        },
+        {
+          "word": "，",
+          "startTime": 6.5200415,
+          "endTime": 6.5200415
+        },
+        {
+          "word": "奔",
+          "startTime": 6.9600835,
+          "endTime": 7.0800834
+        },
+        {
+          "word": "向",
+          "startTime": 7.2800837,
+          "endTime": 7.3600836
+        },
+        {
+          "word": "散",
+          "startTime": 7.4800835,
+          "endTime": 7.6000834
+        },
+        {
+          "word": "落",
+          "startTime": 7.720083,
+          "endTime": 7.8800836
+        },
+        {
+          "word": "在",
+          "startTime": 7.8800836,
+          "endTime": 8.040083
+        },
+        {
+          "word": "城",
+          "startTime": 8.080084,
+          "endTime": 8.240084
+        },
+        {
+          "word": "市",
+          "startTime": 8.240084,
+          "endTime": 8.360084
+        },
+        {
+          "word": "各",
+          "startTime": 8.480083,
+          "endTime": 8.680083
+        },
+        {
+          "word": "处",
+          "startTime": 8.720083,
+          "endTime": 8.880083
+        },
+        {
+          "word": "的",
+          "startTime": 8.880083,
+          "endTime": 9.000084
+        },
+        {
+          "word": "家",
+          "startTime": 9.000084,
+          "endTime": 9.200084
+        },
+        {
+          "word": "。",
+          "startTime": 9.200084,
+          "endTime": 9.200084
+        }
+      ]
+    },
+    {
+      "id": "sec_04a_02",
+      "section_id": "sec_04a",
+      "file": "video/public/audio/ep01/clips/sec_04a_02.mp3",
+      "duration_sec": 8.51,
+      "default_gap_after_sec": 0.72,
+      "text": "有人十几分钟就能到达，赶得上和家人一起吃晚饭；有人还要在五环的车流里度过一个小时。",
+      "words": [
+        {
+          "word": "有",
+          "startTime": 0.405,
+          "endTime": 0.645
+        },
+        {
+          "word": "人",
+          "startTime": 0.645,
+          "endTime": 0.885
+        },
+        {
+          "word": "十",
+          "startTime": 0.885,
+          "endTime": 1.045
+        },
+        {
+          "word": "几",
+          "startTime": 1.045,
+          "endTime": 1.205
+        },
+        {
+          "word": "分",
+          "startTime": 1.205,
+          "endTime": 1.325
+        },
+        {
+          "word": "钟",
+          "startTime": 1.325,
+          "endTime": 1.485
+        },
+        {
+          "word": "就",
+          "startTime": 1.485,
+          "endTime": 1.645
+        },
+        {
+          "word": "能",
+          "startTime": 1.645,
+          "endTime": 1.765
+        },
+        {
+          "word": "到",
+          "startTime": 1.765,
+          "endTime": 2.005
+        },
+        {
+          "word": "达",
+          "startTime": 2.005,
+          "endTime": 2.125
+        },
+        {
+          "word": "，",
+          "startTime": 2.125,
+          "endTime": 2.125
+        },
+        {
+          "word": "赶",
+          "startTime": 2.565,
+          "endTime": 2.645
+        },
+        {
+          "word": "得",
+          "startTime": 2.725,
+          "endTime": 2.925
+        },
+        {
+          "word": "上",
+          "startTime": 2.925,
+          "endTime": 3.125
+        },
+        {
+          "word": "和",
+          "startTime": 3.125,
+          "endTime": 3.325
+        },
+        {
+          "word": "家",
+          "startTime": 3.325,
+          "endTime": 3.485
+        },
+        {
+          "word": "人",
+          "startTime": 3.485,
+          "endTime": 3.685
+        },
+        {
+          "word": "一",
+          "startTime": 3.685,
+          "endTime": 3.765
+        },
+        {
+          "word": "起",
+          "startTime": 3.765,
+          "endTime": 3.885
+        },
+        {
+          "word": "吃",
+          "startTime": 3.885,
+          "endTime": 4.045
+        },
+        {
+          "word": "晚",
+          "startTime": 4.045,
+          "endTime": 4.205
+        },
+        {
+          "word": "饭",
+          "startTime": 4.205,
+          "endTime": 4.405
+        },
+        {
+          "word": "；",
+          "startTime": 4.405,
+          "endTime": 4.405
+        },
+        {
+          "word": "有",
+          "startTime": 5.085,
+          "endTime": 5.365
+        },
+        {
+          "word": "人",
+          "startTime": 5.365,
+          "endTime": 5.565
+        },
+        {
+          "word": "还",
+          "startTime": 5.565,
+          "endTime": 5.725
+        },
+        {
+          "word": "要",
+          "startTime": 5.725,
+          "endTime": 5.845
+        },
+        {
+          "word": "在",
+          "startTime": 5.845,
+          "endTime": 5.965
+        },
+        {
+          "word": "五",
+          "startTime": 6.045,
+          "endTime": 6.165
+        },
+        {
+          "word": "环",
+          "startTime": 6.245,
+          "endTime": 6.325
+        },
+        {
+          "word": "的",
+          "startTime": 6.445,
+          "endTime": 6.605
+        },
+        {
+          "word": "车",
+          "startTime": 6.605,
+          "endTime": 6.765
+        },
+        {
+          "word": "流",
+          "startTime": 6.845,
+          "endTime": 6.925
+        },
+        {
+          "word": "里",
+          "startTime": 6.965,
+          "endTime": 7.165
+        },
+        {
+          "word": "度",
+          "startTime": 7.205,
+          "endTime": 7.365
+        },
+        {
+          "word": "过",
+          "startTime": 7.445,
+          "endTime": 7.605
+        },
+        {
+          "word": "一",
+          "startTime": 7.605,
+          "endTime": 7.685
+        },
+        {
+          "word": "个",
+          "startTime": 7.685,
+          "endTime": 7.765
+        },
+        {
+          "word": "小",
+          "startTime": 7.765,
+          "endTime": 7.885
+        },
+        {
+          "word": "时",
+          "startTime": 7.885,
+          "endTime": 8.005
+        },
+        {
+          "word": "。",
+          "startTime": 8.005,
+          "endTime": 8.005
+        }
+      ]
+    },
+    {
+      "id": "sec_04a_03",
+      "section_id": "sec_04a",
+      "file": "video/public/audio/ep01/clips/sec_04a_03.mp3",
+      "duration_sec": 4.0,
+      "default_gap_after_sec": 1.15,
+      "text": "而另一些人，或许才刚刚开始自己的工作。",
+      "words": [
+        {
+          "word": "而",
+          "startTime": 0.305,
+          "endTime": 0.585
+        },
+        {
+          "word": "另",
+          "startTime": 0.585,
+          "endTime": 0.785
+        },
+        {
+          "word": "一",
+          "startTime": 0.785,
+          "endTime": 0.905
+        },
+        {
+          "word": "些",
+          "startTime": 0.905,
+          "endTime": 1.065
+        },
+        {
+          "word": "人",
+          "startTime": 1.065,
+          "endTime": 1.305
+        },
+        {
+          "word": "，",
+          "startTime": 1.305,
+          "endTime": 1.305
+        },
+        {
+          "word": "或",
+          "startTime": 1.665,
+          "endTime": 1.785
+        },
+        {
+          "word": "许",
+          "startTime": 1.785,
+          "endTime": 1.945
+        },
+        {
+          "word": "才",
+          "startTime": 1.945,
+          "endTime": 2.225
+        },
+        {
+          "word": "刚",
+          "startTime": 2.225,
+          "endTime": 2.305
+        },
+        {
+          "word": "刚",
+          "startTime": 2.345,
+          "endTime": 2.505
+        },
+        {
+          "word": "开",
+          "startTime": 2.505,
+          "endTime": 2.665
+        },
+        {
+          "word": "始",
+          "startTime": 2.665,
+          "endTime": 2.825
+        },
+        {
+          "word": "自",
+          "startTime": 2.825,
+          "endTime": 2.945
+        },
+        {
+          "word": "己",
+          "startTime": 2.945,
+          "endTime": 3.025
+        },
+        {
+          "word": "的",
+          "startTime": 3.025,
+          "endTime": 3.145
+        },
+        {
+          "word": "工",
+          "startTime": 3.145,
+          "endTime": 3.265
+        },
+        {
+          "word": "作",
+          "startTime": 3.265,
+          "endTime": 3.425
+        },
+        {
+          "word": "。",
+          "startTime": 3.425,
+          "endTime": 3.425
+        }
+      ]
+    },
+    {
+      "id": "sec_04a_04",
+      "section_id": "sec_04a",
+      "file": "video/public/audio/ep01/clips/sec_04a_04.mp3",
+      "duration_sec": 3.285,
+      "default_gap_after_sec": 0.72,
+      "text": "深夜，城市渐渐安静下来。",
+      "words": [
+        {
+          "word": "深",
+          "startTime": 0.385,
+          "endTime": 0.465
+        },
+        {
+          "word": "夜",
+          "startTime": 0.705,
+          "endTime": 0.745
+        },
+        {
+          "word": "，",
+          "startTime": 0.745,
+          "endTime": 0.745
+        },
+        {
+          "word": "城",
+          "startTime": 1.425,
+          "endTime": 1.625
+        },
+        {
+          "word": "市",
+          "startTime": 1.625,
+          "endTime": 1.785
+        },
+        {
+          "word": "渐",
+          "startTime": 1.945,
+          "endTime": 2.145
+        },
+        {
+          "word": "渐",
+          "startTime": 2.185,
+          "endTime": 2.305
+        },
+        {
+          "word": "安",
+          "startTime": 2.305,
+          "endTime": 2.545
+        },
+        {
+          "word": "静",
+          "startTime": 2.545,
+          "endTime": 2.705
+        },
+        {
+          "word": "下",
+          "startTime": 2.705,
+          "endTime": 2.825
+        },
+        {
+          "word": "来",
+          "startTime": 2.825,
+          "endTime": 2.985
+        },
+        {
+          "word": "。",
+          "startTime": 2.985,
+          "endTime": 2.985
+        }
+      ]
+    },
+    {
+      "id": "sec_04a_05",
+      "section_id": "sec_04a",
+      "file": "video/public/audio/ep01/clips/sec_04a_05.mp3",
+      "duration_sec": 5.132,
+      "default_gap_after_sec": 1.2,
+      "text": "那些白天显得格外遥远的地方，又重新变得近了起来。",
+      "words": [
+        {
+          "word": "那",
+          "startTime": 0.289,
+          "endTime": 0.489
+        },
+        {
+          "word": "些",
+          "startTime": 0.489,
+          "endTime": 0.609
+        },
+        {
+          "word": "白",
+          "startTime": 0.609,
+          "endTime": 0.849
+        },
+        {
+          "word": "天",
+          "startTime": 0.849,
+          "endTime": 1.129
+        },
+        {
+          "word": "显",
+          "startTime": 1.129,
+          "endTime": 1.329
+        },
+        {
+          "word": "得",
+          "startTime": 1.329,
+          "endTime": 1.489
+        },
+        {
+          "word": "格",
+          "startTime": 1.529,
+          "endTime": 1.689
+        },
+        {
+          "word": "外",
+          "startTime": 1.689,
+          "endTime": 1.849
+        },
+        {
+          "word": "遥",
+          "startTime": 1.929,
+          "endTime": 2.049
+        },
+        {
+          "word": "远",
+          "startTime": 2.089,
+          "endTime": 2.329
+        },
+        {
+          "word": "的",
+          "startTime": 2.329,
+          "endTime": 2.489
+        },
+        {
+          "word": "地",
+          "startTime": 2.489,
+          "endTime": 2.609
+        },
+        {
+          "word": "方",
+          "startTime": 2.609,
+          "endTime": 2.769
+        },
+        {
+          "word": "，",
+          "startTime": 2.769,
+          "endTime": 2.769
+        },
+        {
+          "word": "又",
+          "startTime": 3.049,
+          "endTime": 3.289
+        },
+        {
+          "word": "重",
+          "startTime": 3.289,
+          "endTime": 3.489
+        },
+        {
+          "word": "新",
+          "startTime": 3.489,
+          "endTime": 3.649
+        },
+        {
+          "word": "变",
+          "startTime": 3.649,
+          "endTime": 3.809
+        },
+        {
+          "word": "得",
+          "startTime": 3.809,
+          "endTime": 3.969
+        },
+        {
+          "word": "近",
+          "startTime": 4.089,
+          "endTime": 4.209
+        },
+        {
+          "word": "了",
+          "startTime": 4.249,
+          "endTime": 4.409
+        },
+        {
+          "word": "起",
+          "startTime": 4.409,
+          "endTime": 4.529
+        },
+        {
+          "word": "来",
+          "startTime": 4.529,
+          "endTime": 4.649
+        },
+        {
+          "word": "。",
+          "startTime": 4.649,
+          "endTime": 4.649
+        }
+      ]
+    },
+    {
+      "id": "sec_04b_01",
+      "section_id": "sec_04b",
+      "file": "video/public/audio/ep01/clips/sec_04b_01.mp3",
+      "duration_sec": 6.865,
+      "default_gap_after_sec": 1.15,
+      "text": "或许，一天之中，北京最广阔的时候，恰恰是大多数人都不再需要出门的时候。",
+      "words": [
+        {
+          "word": "或",
+          "startTime": 0.16,
+          "endTime": 0.36
+        },
+        {
+          "word": "许",
+          "startTime": 0.36,
+          "endTime": 0.6
+        },
+        {
+          "word": "，",
+          "startTime": 0.6,
+          "endTime": 0.6
+        },
+        {
+          "word": "一",
+          "startTime": 0.8,
+          "endTime": 1.0
+        },
+        {
+          "word": "天",
+          "startTime": 1.0,
+          "endTime": 1.28
+        },
+        {
+          "word": "之",
+          "startTime": 1.28,
+          "endTime": 1.52
+        },
+        {
+          "word": "中",
+          "startTime": 1.52,
+          "endTime": 1.8
+        },
+        {
+          "word": "，",
+          "startTime": 1.8,
+          "endTime": 1.8
+        },
+        {
+          "word": "北",
+          "startTime": 1.96,
+          "endTime": 2.2
+        },
+        {
+          "word": "京",
+          "startTime": 2.2,
+          "endTime": 2.44
+        },
+        {
+          "word": "最",
+          "startTime": 2.48,
+          "endTime": 2.68
+        },
+        {
+          "word": "广",
+          "startTime": 2.68,
+          "endTime": 2.84
+        },
+        {
+          "word": "阔",
+          "startTime": 2.96,
+          "endTime": 3.04
+        },
+        {
+          "word": "的",
+          "startTime": 3.12,
+          "endTime": 3.24
+        },
+        {
+          "word": "时",
+          "startTime": 3.24,
+          "endTime": 3.36
+        },
+        {
+          "word": "候",
+          "startTime": 3.36,
+          "endTime": 3.48
+        },
+        {
+          "word": "，",
+          "startTime": 3.48,
+          "endTime": 3.48
+        },
+        {
+          "word": "恰",
+          "startTime": 3.96,
+          "endTime": 4.16
+        },
+        {
+          "word": "恰",
+          "startTime": 4.2,
+          "endTime": 4.28
+        },
+        {
+          "word": "是",
+          "startTime": 4.4,
+          "endTime": 4.6
+        },
+        {
+          "word": "大",
+          "startTime": 4.6,
+          "endTime": 4.76
+        },
+        {
+          "word": "多",
+          "startTime": 4.76,
+          "endTime": 4.92
+        },
+        {
+          "word": "数",
+          "startTime": 4.92,
+          "endTime": 5.04
+        },
+        {
+          "word": "人",
+          "startTime": 5.04,
+          "endTime": 5.2
+        },
+        {
+          "word": "都",
+          "startTime": 5.2,
+          "endTime": 5.32
+        },
+        {
+          "word": "不",
+          "startTime": 5.32,
+          "endTime": 5.48
+        },
+        {
+          "word": "再",
+          "startTime": 5.48,
+          "endTime": 5.64
+        },
+        {
+          "word": "需",
+          "startTime": 5.64,
+          "endTime": 5.8
+        },
+        {
+          "word": "要",
+          "startTime": 5.8,
+          "endTime": 5.92
+        },
+        {
+          "word": "出",
+          "startTime": 5.92,
+          "endTime": 6.08
+        },
+        {
+          "word": "门",
+          "startTime": 6.08,
+          "endTime": 6.24
+        },
+        {
+          "word": "的",
+          "startTime": 6.24,
+          "endTime": 6.32
+        },
+        {
+          "word": "时",
+          "startTime": 6.32,
+          "endTime": 6.44
+        },
+        {
+          "word": "候",
+          "startTime": 6.44,
+          "endTime": 6.56
+        },
+        {
+          "word": "。",
+          "startTime": 6.56,
+          "endTime": 6.56
+        }
+      ]
+    },
+    {
+      "id": "sec_04b_02",
+      "section_id": "sec_04b",
+      "file": "video/public/audio/ep01/clips/sec_04b_02.mp3",
+      "duration_sec": 11.07,
+      "default_gap_after_sec": 1.15,
+      "text": "而当数以百万计的人醒来，想要去上班、上学，想要去见朋友，抑或是去赴一场约会时，这座城市却开始收缩。",
+      "words": [
+        {
+          "word": "而",
+          "startTime": 0.415,
+          "endTime": 0.695
+        },
+        {
+          "word": "当",
+          "startTime": 0.695,
+          "endTime": 0.935
+        },
+        {
+          "word": "数",
+          "startTime": 0.975,
+          "endTime": 1.055
+        },
+        {
+          "word": "以",
+          "startTime": 1.255,
+          "endTime": 1.295
+        },
+        {
+          "word": "百",
+          "startTime": 1.375,
+          "endTime": 1.535
+        },
+        {
+          "word": "万",
+          "startTime": 1.535,
+          "endTime": 1.695
+        },
+        {
+          "word": "计",
+          "startTime": 1.815,
+          "endTime": 1.855
+        },
+        {
+          "word": "的",
+          "startTime": 1.975,
+          "endTime": 2.135
+        },
+        {
+          "word": "人",
+          "startTime": 2.135,
+          "endTime": 2.295
+        },
+        {
+          "word": "醒",
+          "startTime": 2.295,
+          "endTime": 2.455
+        },
+        {
+          "word": "来",
+          "startTime": 2.455,
+          "endTime": 2.615
+        },
+        {
+          "word": "，",
+          "startTime": 2.615,
+          "endTime": 2.615
+        },
+        {
+          "word": "想",
+          "startTime": 3.015,
+          "endTime": 3.215
+        },
+        {
+          "word": "要",
+          "startTime": 3.215,
+          "endTime": 3.375
+        },
+        {
+          "word": "去",
+          "startTime": 3.375,
+          "endTime": 3.615
+        },
+        {
+          "word": "上",
+          "startTime": 3.615,
+          "endTime": 3.735
+        },
+        {
+          "word": "班",
+          "startTime": 3.735,
+          "endTime": 4.055
+        },
+        {
+          "word": "、",
+          "startTime": 4.055,
+          "endTime": 4.055
+        },
+        {
+          "word": "上",
+          "startTime": 4.255,
+          "endTime": 4.455
+        },
+        {
+          "word": "学",
+          "startTime": 4.455,
+          "endTime": 4.775
+        },
+        {
+          "word": "，",
+          "startTime": 4.775,
+          "endTime": 4.775
+        },
+        {
+          "word": "想",
+          "startTime": 5.055,
+          "endTime": 5.255
+        },
+        {
+          "word": "要",
+          "startTime": 5.255,
+          "endTime": 5.335
+        },
+        {
+          "word": "去",
+          "startTime": 5.335,
+          "endTime": 5.535
+        },
+        {
+          "word": "见",
+          "startTime": 5.535,
+          "endTime": 5.735
+        },
+        {
+          "word": "朋",
+          "startTime": 5.735,
+          "endTime": 5.895
+        },
+        {
+          "word": "友",
+          "startTime": 5.895,
+          "endTime": 6.015
+        },
+        {
+          "word": "，",
+          "startTime": 6.015,
+          "endTime": 6.015
+        },
+        {
+          "word": "抑",
+          "startTime": 6.495,
+          "endTime": 6.615
+        },
+        {
+          "word": "或",
+          "startTime": 6.775,
+          "endTime": 6.935
+        },
+        {
+          "word": "是",
+          "startTime": 6.935,
+          "endTime": 7.055
+        },
+        {
+          "word": "去",
+          "startTime": 7.095,
+          "endTime": 7.255
+        },
+        {
+          "word": "赴",
+          "startTime": 7.375,
+          "endTime": 7.495
+        },
+        {
+          "word": "一",
+          "startTime": 7.535,
+          "endTime": 7.655
+        },
+        {
+          "word": "场",
+          "startTime": 7.655,
+          "endTime": 7.815
+        },
+        {
+          "word": "约",
+          "startTime": 7.855,
+          "endTime": 8.055
+        },
+        {
+          "word": "会",
+          "startTime": 8.055,
+          "endTime": 8.255
+        },
+        {
+          "word": "时",
+          "startTime": 8.255,
+          "endTime": 8.535
+        },
+        {
+          "word": "，",
+          "startTime": 8.535,
+          "endTime": 8.535
+        },
+        {
+          "word": "这",
+          "startTime": 9.015,
+          "endTime": 9.215
+        },
+        {
+          "word": "座",
+          "startTime": 9.215,
+          "endTime": 9.335
+        },
+        {
+          "word": "城",
+          "startTime": 9.375,
+          "endTime": 9.575
+        },
+        {
+          "word": "市",
+          "startTime": 9.575,
+          "endTime": 9.775
+        },
+        {
+          "word": "却",
+          "startTime": 9.815,
+          "endTime": 10.015
+        },
+        {
+          "word": "开",
+          "startTime": 10.015,
+          "endTime": 10.135
+        },
+        {
+          "word": "始",
+          "startTime": 10.135,
+          "endTime": 10.215
+        },
+        {
+          "word": "收",
+          "startTime": 10.215,
+          "endTime": 10.375
+        },
+        {
+          "word": "缩",
+          "startTime": 10.535,
+          "endTime": 10.575
+        },
+        {
+          "word": "。",
+          "startTime": 10.575,
+          "endTime": 10.575
+        }
+      ]
+    },
+    {
+      "id": "sec_04b_03",
+      "section_id": "sec_04b",
+      "file": "video/public/audio/ep01/clips/sec_04b_03.mp3",
+      "duration_sec": 12.648,
+      "default_gap_after_sec": 1.15,
+      "text": "一个人的北京，可能是出租屋和写字楼之间往返的二十公里；可能是周末才有机会去一趟的公园；也可能是身处同一座城市，却已经很久没有见面的朋友。",
+      "words": [
+        {
+          "word": "一",
+          "startTime": 0.16,
+          "endTime": 0.32
+        },
+        {
+          "word": "个",
+          "startTime": 0.32,
+          "endTime": 0.44
+        },
+        {
+          "word": "人",
+          "startTime": 0.44,
+          "endTime": 0.52
+        },
+        {
+          "word": "的",
+          "startTime": 0.52,
+          "endTime": 0.68
+        },
+        {
+          "word": "北",
+          "startTime": 0.68,
+          "endTime": 0.92
+        },
+        {
+          "word": "京",
+          "startTime": 0.92,
+          "endTime": 1.12
+        },
+        {
+          "word": "，",
+          "startTime": 1.12,
+          "endTime": 1.12
+        },
+        {
+          "word": "可",
+          "startTime": 1.4,
+          "endTime": 1.56
+        },
+        {
+          "word": "能",
+          "startTime": 1.56,
+          "endTime": 1.64
+        },
+        {
+          "word": "是",
+          "startTime": 1.64,
+          "endTime": 1.8
+        },
+        {
+          "word": "出",
+          "startTime": 1.84,
+          "endTime": 2.04
+        },
+        {
+          "word": "租",
+          "startTime": 2.08,
+          "endTime": 2.2
+        },
+        {
+          "word": "屋",
+          "startTime": 2.36,
+          "endTime": 2.44
+        },
+        {
+          "word": "和",
+          "startTime": 2.52,
+          "endTime": 2.64
+        },
+        {
+          "word": "写",
+          "startTime": 2.64,
+          "endTime": 2.84
+        },
+        {
+          "word": "字",
+          "startTime": 2.92,
+          "endTime": 3
+        },
+        {
+          "word": "楼",
+          "startTime": 3.08,
+          "endTime": 3.28
+        },
+        {
+          "word": "之",
+          "startTime": 3.32,
+          "endTime": 3.44
+        },
+        {
+          "word": "间",
+          "startTime": 3.44,
+          "endTime": 3.6
+        },
+        {
+          "word": "往",
+          "startTime": 3.64,
+          "endTime": 3.72
+        },
+        {
+          "word": "返",
+          "startTime": 3.88,
+          "endTime": 3.96
+        },
+        {
+          "word": "的",
+          "startTime": 4.04,
+          "endTime": 4.2
+        },
+        {
+          "word": "二",
+          "startTime": 4.2,
+          "endTime": 4.28
+        },
+        {
+          "word": "十",
+          "startTime": 4.28,
+          "endTime": 4.36
+        },
+        {
+          "word": "公",
+          "startTime": 4.36,
+          "endTime": 4.52
+        },
+        {
+          "word": "里",
+          "startTime": 4.52,
+          "endTime": 4.68
+        },
+        {
+          "word": "；",
+          "startTime": 4.68,
+          "endTime": 4.68
+        },
+        {
+          "word": "可",
+          "startTime": 5.160042,
+          "endTime": 5.3200417
+        },
+        {
+          "word": "能",
+          "startTime": 5.3200417,
+          "endTime": 5.4400415
+        },
+        {
+          "word": "是",
+          "startTime": 5.4400415,
+          "endTime": 5.600042
+        },
+        {
+          "word": "周",
+          "startTime": 5.600042,
+          "endTime": 5.8400416
+        },
+        {
+          "word": "末",
+          "startTime": 5.8400416,
+          "endTime": 6.040042
+        },
+        {
+          "word": "才",
+          "startTime": 6.120042,
+          "endTime": 6.2400417
+        },
+        {
+          "word": "有",
+          "startTime": 6.2400417,
+          "endTime": 6.3600416
+        },
+        {
+          "word": "机",
+          "startTime": 6.3600416,
+          "endTime": 6.4800415
+        },
+        {
+          "word": "会",
+          "startTime": 6.4800415,
+          "endTime": 6.600042
+        },
+        {
+          "word": "去",
+          "startTime": 6.600042,
+          "endTime": 6.8400416
+        },
+        {
+          "word": "一",
+          "startTime": 6.8400416,
+          "endTime": 6.960042
+        },
+        {
+          "word": "趟",
+          "startTime": 6.960042,
+          "endTime": 7.120042
+        },
+        {
+          "word": "的",
+          "startTime": 7.160042,
+          "endTime": 7.3200417
+        },
+        {
+          "word": "公",
+          "startTime": 7.3200417,
+          "endTime": 7.4000416
+        },
+        {
+          "word": "园",
+          "startTime": 7.4400415,
+          "endTime": 7.5600414
+        },
+        {
+          "word": "；",
+          "startTime": 7.5600414,
+          "endTime": 7.5600414
+        },
+        {
+          "word": "也",
+          "startTime": 8.000083,
+          "endTime": 8.280084
+        },
+        {
+          "word": "可",
+          "startTime": 8.280084,
+          "endTime": 8.400084
+        },
+        {
+          "word": "能",
+          "startTime": 8.400084,
+          "endTime": 8.480083
+        },
+        {
+          "word": "是",
+          "startTime": 8.480083,
+          "endTime": 8.640083
+        },
+        {
+          "word": "身",
+          "startTime": 8.640083,
+          "endTime": 8.880083
+        },
+        {
+          "word": "处",
+          "startTime": 8.880083,
+          "endTime": 9.040083
+        },
+        {
+          "word": "同",
+          "startTime": 9.120083,
+          "endTime": 9.280084
+        },
+        {
+          "word": "一",
+          "startTime": 9.280084,
+          "endTime": 9.4400835
+        },
+        {
+          "word": "座",
+          "startTime": 9.4400835,
+          "endTime": 9.600083
+        },
+        {
+          "word": "城",
+          "startTime": 9.640083,
+          "endTime": 9.840083
+        },
+        {
+          "word": "市",
+          "startTime": 9.840083,
+          "endTime": 10.000083
+        },
+        {
+          "word": "，",
+          "startTime": 10.000083,
+          "endTime": 10.000083
+        },
+        {
+          "word": "却",
+          "startTime": 10.400084,
+          "endTime": 10.600083
+        },
+        {
+          "word": "已",
+          "startTime": 10.600083,
+          "endTime": 10.720083
+        },
+        {
+          "word": "经",
+          "startTime": 10.720083,
+          "endTime": 10.800083
+        },
+        {
+          "word": "很",
+          "startTime": 10.800083,
+          "endTime": 10.960083
+        },
+        {
+          "word": "久",
+          "startTime": 10.960083,
+          "endTime": 11.120083
+        },
+        {
+          "word": "没",
+          "startTime": 11.120083,
+          "endTime": 11.240084
+        },
+        {
+          "word": "有",
+          "startTime": 11.240084,
+          "endTime": 11.320084
+        },
+        {
+          "word": "见",
+          "startTime": 11.320084,
+          "endTime": 11.560083
+        },
+        {
+          "word": "面",
+          "startTime": 11.560083,
+          "endTime": 11.760083
+        },
+        {
+          "word": "的",
+          "startTime": 11.760083,
+          "endTime": 11.880083
+        },
+        {
+          "word": "朋",
+          "startTime": 11.880083,
+          "endTime": 12.000084
+        },
+        {
+          "word": "友",
+          "startTime": 12.000084,
+          "endTime": 12.120083
+        },
+        {
+          "word": "。",
+          "startTime": 12.120083,
+          "endTime": 12.120083
+        }
+      ]
+    },
+    {
+      "id": "sec_04b_04",
+      "section_id": "sec_04b",
+      "file": "video/public/audio/ep01/clips/sec_04b_04.mp3",
+      "duration_sec": 10.656,
+      "default_gap_after_sec": 1.2,
+      "text": "或许，交通不仅决定了我们什么时候能够抵达一个地方，也在潜移默化中，决定了我们会去哪些地方，见哪些人，过怎样的生活。",
+      "words": [
+        {
+          "word": "或",
+          "startTime": 0.2,
+          "endTime": 0.4
+        },
+        {
+          "word": "许",
+          "startTime": 0.4,
+          "endTime": 0.64
+        },
+        {
+          "word": "，",
+          "startTime": 0.64,
+          "endTime": 0.64
+        },
+        {
+          "word": "交",
+          "startTime": 0.96,
+          "endTime": 1.2
+        },
+        {
+          "word": "通",
+          "startTime": 1.2,
+          "endTime": 1.44
+        },
+        {
+          "word": "不",
+          "startTime": 1.52,
+          "endTime": 1.64
+        },
+        {
+          "word": "仅",
+          "startTime": 1.64,
+          "endTime": 1.8
+        },
+        {
+          "word": "决",
+          "startTime": 1.8,
+          "endTime": 1.96
+        },
+        {
+          "word": "定",
+          "startTime": 1.96,
+          "endTime": 2.12
+        },
+        {
+          "word": "了",
+          "startTime": 2.12,
+          "endTime": 2.36
+        },
+        {
+          "word": "我",
+          "startTime": 2.36,
+          "endTime": 2.48
+        },
+        {
+          "word": "们",
+          "startTime": 2.48,
+          "endTime": 2.56
+        },
+        {
+          "word": "什",
+          "startTime": 2.56,
+          "endTime": 2.64
+        },
+        {
+          "word": "么",
+          "startTime": 2.64,
+          "endTime": 2.72
+        },
+        {
+          "word": "时",
+          "startTime": 2.72,
+          "endTime": 2.8
+        },
+        {
+          "word": "候",
+          "startTime": 2.8,
+          "endTime": 2.92
+        },
+        {
+          "word": "能",
+          "startTime": 2.92,
+          "endTime": 3.08
+        },
+        {
+          "word": "够",
+          "startTime": 3.08,
+          "endTime": 3.16
+        },
+        {
+          "word": "抵",
+          "startTime": 3.2,
+          "endTime": 3.4
+        },
+        {
+          "word": "达",
+          "startTime": 3.4,
+          "endTime": 3.6
+        },
+        {
+          "word": "一",
+          "startTime": 3.6,
+          "endTime": 3.72
+        },
+        {
+          "word": "个",
+          "startTime": 3.72,
+          "endTime": 3.8
+        },
+        {
+          "word": "地",
+          "startTime": 3.8,
+          "endTime": 3.92
+        },
+        {
+          "word": "方",
+          "startTime": 3.92,
+          "endTime": 4.08
+        },
+        {
+          "word": "，",
+          "startTime": 4.08,
+          "endTime": 4.08
+        },
+        {
+          "word": "也",
+          "startTime": 4.400042,
+          "endTime": 4.640042
+        },
+        {
+          "word": "在",
+          "startTime": 4.640042,
+          "endTime": 4.8000417
+        },
+        {
+          "word": "潜",
+          "startTime": 4.840042,
+          "endTime": 4.960042
+        },
+        {
+          "word": "移",
+          "startTime": 4.960042,
+          "endTime": 5.160042
+        },
+        {
+          "word": "默",
+          "startTime": 5.2400417,
+          "endTime": 5.3200417
+        },
+        {
+          "word": "化",
+          "startTime": 5.520042,
+          "endTime": 5.640042
+        },
+        {
+          "word": "中",
+          "startTime": 5.680042,
+          "endTime": 5.880042
+        },
+        {
+          "word": "，",
+          "startTime": 5.880042,
+          "endTime": 5.880042
+        },
+        {
+          "word": "决",
+          "startTime": 6.120042,
+          "endTime": 6.2800417
+        },
+        {
+          "word": "定",
+          "startTime": 6.2800417,
+          "endTime": 6.4400415
+        },
+        {
+          "word": "了",
+          "startTime": 6.4400415,
+          "endTime": 6.600042
+        },
+        {
+          "word": "我",
+          "startTime": 6.600042,
+          "endTime": 6.7200418
+        },
+        {
+          "word": "们",
+          "startTime": 6.7200418,
+          "endTime": 6.800042
+        },
+        {
+          "word": "会",
+          "startTime": 6.800042,
+          "endTime": 6.960042
+        },
+        {
+          "word": "去",
+          "startTime": 6.960042,
+          "endTime": 7.160042
+        },
+        {
+          "word": "哪",
+          "startTime": 7.160042,
+          "endTime": 7.2800417
+        },
+        {
+          "word": "些",
+          "startTime": 7.2800417,
+          "endTime": 7.4400415
+        },
+        {
+          "word": "地",
+          "startTime": 7.4400415,
+          "endTime": 7.560042
+        },
+        {
+          "word": "方",
+          "startTime": 7.560042,
+          "endTime": 7.7200418
+        },
+        {
+          "word": "，",
+          "startTime": 7.7200418,
+          "endTime": 7.7200418
+        },
+        {
+          "word": "见",
+          "startTime": 8.120083,
+          "endTime": 8.240083
+        },
+        {
+          "word": "哪",
+          "startTime": 8.4400835,
+          "endTime": 8.600083
+        },
+        {
+          "word": "些",
+          "startTime": 8.600083,
+          "endTime": 8.720083
+        },
+        {
+          "word": "人",
+          "startTime": 8.720083,
+          "endTime": 9.000083
+        },
+        {
+          "word": "，",
+          "startTime": 9.000083,
+          "endTime": 9.000083
+        },
+        {
+          "word": "过",
+          "startTime": 9.200083,
+          "endTime": 9.4400835
+        },
+        {
+          "word": "怎",
+          "startTime": 9.4400835,
+          "endTime": 9.600083
+        },
+        {
+          "word": "样",
+          "startTime": 9.600083,
+          "endTime": 9.680083
+        },
+        {
+          "word": "的",
+          "startTime": 9.680083,
+          "endTime": 9.840083
+        },
+        {
+          "word": "生",
+          "startTime": 9.840083,
+          "endTime": 10.000083
+        },
+        {
+          "word": "活",
+          "startTime": 10.000083,
+          "endTime": 10.120083
+        },
+        {
+          "word": "。",
+          "startTime": 10.120083,
+          "endTime": 10.120083
+        }
+      ]
+    },
+    {
+      "id": "sec_05_01",
+      "section_id": "sec_05",
+      "file": "video/public/audio/ep01/clips/sec_05_01.mp3",
+      "duration_sec": 3.15,
+      "default_gap_after_sec": 1.15,
+      "text": "那么，你的北京，又是什么形状呢？",
+      "words": [
+        {
+          "word": "那",
+          "startTime": 0.24,
+          "endTime": 0.44
+        },
+        {
+          "word": "么",
+          "startTime": 0.44,
+          "endTime": 0.6
+        },
+        {
+          "word": "，",
+          "startTime": 0.6,
+          "endTime": 0.6
+        },
+        {
+          "word": "你",
+          "startTime": 0.84,
+          "endTime": 1.08
+        },
+        {
+          "word": "的",
+          "startTime": 1.08,
+          "endTime": 1.24
+        },
+        {
+          "word": "北",
+          "startTime": 1.24,
+          "endTime": 1.48
+        },
+        {
+          "word": "京",
+          "startTime": 1.48,
+          "endTime": 1.68
+        },
+        {
+          "word": "，",
+          "startTime": 1.68,
+          "endTime": 1.68
+        },
+        {
+          "word": "又",
+          "startTime": 1.96,
+          "endTime": 2.2
+        },
+        {
+          "word": "是",
+          "startTime": 2.2,
+          "endTime": 2.28
+        },
+        {
+          "word": "什",
+          "startTime": 2.28,
+          "endTime": 2.4
+        },
+        {
+          "word": "么",
+          "startTime": 2.4,
+          "endTime": 2.48
+        },
+        {
+          "word": "形",
+          "startTime": 2.48,
+          "endTime": 2.6
+        },
+        {
+          "word": "状",
+          "startTime": 2.72,
+          "endTime": 2.76
+        },
+        {
+          "word": "呢",
+          "startTime": 2.76,
+          "endTime": 2.8
+        },
+        {
+          "word": "？",
+          "startTime": 2.8,
+          "endTime": 2.8
+        }
+      ]
+    },
+    {
+      "id": "sec_05_02",
+      "section_id": "sec_05",
+      "file": "video/public/audio/ep01/clips/sec_05_02.mp3",
+      "duration_sec": 6.702,
+      "default_gap_after_sec": 0.72,
+      "text": "我们把北京的等时图做成了一个免费的互动网页，链接在简介和置顶评论里。",
+      "words": [
+        {
+          "word": "我",
+          "startTime": 0.405,
+          "endTime": 0.565
+        },
+        {
+          "word": "们",
+          "startTime": 0.565,
+          "endTime": 0.645
+        },
+        {
+          "word": "把",
+          "startTime": 0.645,
+          "endTime": 0.765
+        },
+        {
+          "word": "北",
+          "startTime": 0.765,
+          "endTime": 0.965
+        },
+        {
+          "word": "京",
+          "startTime": 0.965,
+          "endTime": 1.125
+        },
+        {
+          "word": "的",
+          "startTime": 1.125,
+          "endTime": 1.285
+        },
+        {
+          "word": "等",
+          "startTime": 1.285,
+          "endTime": 1.485
+        },
+        {
+          "word": "时",
+          "startTime": 1.565,
+          "endTime": 1.605
+        },
+        {
+          "word": "图",
+          "startTime": 1.805,
+          "endTime": 1.885
+        },
+        {
+          "word": "做",
+          "startTime": 2.125,
+          "endTime": 2.285
+        },
+        {
+          "word": "成",
+          "startTime": 2.285,
+          "endTime": 2.445
+        },
+        {
+          "word": "了",
+          "startTime": 2.445,
+          "endTime": 2.605
+        },
+        {
+          "word": "一",
+          "startTime": 2.605,
+          "endTime": 2.685
+        },
+        {
+          "word": "个",
+          "startTime": 2.685,
+          "endTime": 2.765
+        },
+        {
+          "word": "免",
+          "startTime": 2.765,
+          "endTime": 2.885
+        },
+        {
+          "word": "费",
+          "startTime": 2.885,
+          "endTime": 3.045
+        },
+        {
+          "word": "的",
+          "startTime": 3.045,
+          "endTime": 3.205
+        },
+        {
+          "word": "互",
+          "startTime": 3.205,
+          "endTime": 3.325
+        },
+        {
+          "word": "动",
+          "startTime": 3.325,
+          "endTime": 3.445
+        },
+        {
+          "word": "网",
+          "startTime": 3.485,
+          "endTime": 3.645
+        },
+        {
+          "word": "页",
+          "startTime": 3.685,
+          "endTime": 3.765
+        },
+        {
+          "word": "，",
+          "startTime": 3.765,
+          "endTime": 3.765
+        },
+        {
+          "word": "链",
+          "startTime": 4.467,
+          "endTime": 4.667
+        },
+        {
+          "word": "接",
+          "startTime": 4.667,
+          "endTime": 4.867
+        },
+        {
+          "word": "在",
+          "startTime": 4.867,
+          "endTime": 5.067
+        },
+        {
+          "word": "简",
+          "startTime": 5.147,
+          "endTime": 5.187
+        },
+        {
+          "word": "介",
+          "startTime": 5.347,
+          "endTime": 5.427
+        },
+        {
+          "word": "和",
+          "startTime": 5.547,
+          "endTime": 5.667
+        },
+        {
+          "word": "置",
+          "startTime": 5.747,
+          "endTime": 5.787
+        },
+        {
+          "word": "顶",
+          "startTime": 5.947,
+          "endTime": 6.027
+        },
+        {
+          "word": "评",
+          "startTime": 6.067,
+          "endTime": 6.187
+        },
+        {
+          "word": "论",
+          "startTime": 6.187,
+          "endTime": 6.347
+        },
+        {
+          "word": "里",
+          "startTime": 6.347,
+          "endTime": 6.547
+        },
+        {
+          "word": "。",
+          "startTime": 6.547,
+          "endTime": 6.547
+        }
+      ]
+    },
+    {
+      "id": "sec_05_03",
+      "section_id": "sec_05",
+      "file": "video/public/audio/ep01/clips/sec_05_03.mp3",
+      "duration_sec": 5.51,
+      "default_gap_after_sec": 0.95,
+      "text": "选一个你家或者公司附近的地标，拖动时间轴，去找找自己的答案。",
+      "words": [
+        {
+          "word": "选",
+          "startTime": 0.325,
+          "endTime": 0.605
+        },
+        {
+          "word": "一",
+          "startTime": 0.605,
+          "endTime": 0.725
+        },
+        {
+          "word": "个",
+          "startTime": 0.725,
+          "endTime": 0.805
+        },
+        {
+          "word": "你",
+          "startTime": 0.805,
+          "endTime": 1.045
+        },
+        {
+          "word": "家",
+          "startTime": 1.045,
+          "endTime": 1.285
+        },
+        {
+          "word": "或",
+          "startTime": 1.285,
+          "endTime": 1.445
+        },
+        {
+          "word": "者",
+          "startTime": 1.445,
+          "endTime": 1.525
+        },
+        {
+          "word": "公",
+          "startTime": 1.525,
+          "endTime": 1.645
+        },
+        {
+          "word": "司",
+          "startTime": 1.645,
+          "endTime": 1.805
+        },
+        {
+          "word": "附",
+          "startTime": 1.845,
+          "endTime": 2.005
+        },
+        {
+          "word": "近",
+          "startTime": 2.005,
+          "endTime": 2.125
+        },
+        {
+          "word": "的",
+          "startTime": 2.125,
+          "endTime": 2.285
+        },
+        {
+          "word": "地",
+          "startTime": 2.285,
+          "endTime": 2.445
+        },
+        {
+          "word": "标",
+          "startTime": 2.525,
+          "endTime": 2.645
+        },
+        {
+          "word": "，",
+          "startTime": 2.645,
+          "endTime": 2.645
+        },
+        {
+          "word": "拖",
+          "startTime": 2.925,
+          "endTime": 3.005
+        },
+        {
+          "word": "动",
+          "startTime": 3.125,
+          "endTime": 3.285
+        },
+        {
+          "word": "时",
+          "startTime": 3.285,
+          "endTime": 3.445
+        },
+        {
+          "word": "间",
+          "startTime": 3.445,
+          "endTime": 3.605
+        },
+        {
+          "word": "轴",
+          "startTime": 3.685,
+          "endTime": 3.765
+        },
+        {
+          "word": "，",
+          "startTime": 3.765,
+          "endTime": 3.765
+        },
+        {
+          "word": "去",
+          "startTime": 4.045,
+          "endTime": 4.245
+        },
+        {
+          "word": "找",
+          "startTime": 4.245,
+          "endTime": 4.445
+        },
+        {
+          "word": "找",
+          "startTime": 4.485,
+          "endTime": 4.605
+        },
+        {
+          "word": "自",
+          "startTime": 4.605,
+          "endTime": 4.725
+        },
+        {
+          "word": "己",
+          "startTime": 4.725,
+          "endTime": 4.805
+        },
+        {
+          "word": "的",
+          "startTime": 4.805,
+          "endTime": 4.885
+        },
+        {
+          "word": "答",
+          "startTime": 4.885,
+          "endTime": 5.005
+        },
+        {
+          "word": "案",
+          "startTime": 5.005,
+          "endTime": 5.125
+        },
+        {
+          "word": "。",
+          "startTime": 5.125,
+          "endTime": 5.125
+        }
+      ]
+    },
+    {
+      "id": "sec_05_04",
+      "section_id": "sec_05",
+      "file": "video/public/audio/ep01/clips/sec_05_04.mp3",
+      "duration_sec": 5.215,
+      "default_gap_after_sec": 0.72,
+      "text": "下一期想看什么城市，上海、深圳、广州或是成都？",
+      "words": [
+        {
+          "word": "下",
+          "startTime": 0.295,
+          "endTime": 0.535
+        },
+        {
+          "word": "一",
+          "startTime": 0.535,
+          "endTime": 0.735
+        },
+        {
+          "word": "期",
+          "startTime": 0.735,
+          "endTime": 0.895
+        },
+        {
+          "word": "想",
+          "startTime": 0.895,
+          "endTime": 1.095
+        },
+        {
+          "word": "看",
+          "startTime": 1.095,
+          "endTime": 1.295
+        },
+        {
+          "word": "什",
+          "startTime": 1.295,
+          "endTime": 1.415
+        },
+        {
+          "word": "么",
+          "startTime": 1.415,
+          "endTime": 1.495
+        },
+        {
+          "word": "城",
+          "startTime": 1.495,
+          "endTime": 1.695
+        },
+        {
+          "word": "市",
+          "startTime": 1.695,
+          "endTime": 1.895
+        },
+        {
+          "word": "，",
+          "startTime": 1.895,
+          "endTime": 1.895
+        },
+        {
+          "word": "上",
+          "startTime": 2.415,
+          "endTime": 2.655
+        },
+        {
+          "word": "海",
+          "startTime": 2.655,
+          "endTime": 2.935
+        },
+        {
+          "word": "、",
+          "startTime": 2.935,
+          "endTime": 2.935
+        },
+        {
+          "word": "深",
+          "startTime": 3.135,
+          "endTime": 3.215
+        },
+        {
+          "word": "圳",
+          "startTime": 3.455,
+          "endTime": 3.495
+        },
+        {
+          "word": "、",
+          "startTime": 3.495,
+          "endTime": 3.495
+        },
+        {
+          "word": "广",
+          "startTime": 3.775,
+          "endTime": 3.975
+        },
+        {
+          "word": "州",
+          "startTime": 3.975,
+          "endTime": 4.175
+        },
+        {
+          "word": "或",
+          "startTime": 4.295,
+          "endTime": 4.495
+        },
+        {
+          "word": "是",
+          "startTime": 4.495,
+          "endTime": 4.575
+        },
+        {
+          "word": "成",
+          "startTime": 4.615,
+          "endTime": 4.815
+        },
+        {
+          "word": "都",
+          "startTime": 4.855,
+          "endTime": 4.975
+        },
+        {
+          "word": "？",
+          "startTime": 4.975,
+          "endTime": 4.975
+        }
+      ]
+    },
+    {
+      "id": "sec_05_05",
+      "section_id": "sec_05",
+      "file": "video/public/audio/ep01/clips/sec_05_05.mp3",
+      "duration_sec": 2.385,
+      "default_gap_after_sec": 0.72,
+      "text": "欢迎在弹幕和评论区告诉我。",
+      "words": [
+        {
+          "word": "欢",
+          "startTime": 0.24,
+          "endTime": 0.44
+        },
+        {
+          "word": "迎",
+          "startTime": 0.44,
+          "endTime": 0.56
+        },
+        {
+          "word": "在",
+          "startTime": 0.6,
+          "endTime": 0.76
+        },
+        {
+          "word": "弹",
+          "startTime": 0.84,
+          "endTime": 0.88
+        },
+        {
+          "word": "幕",
+          "startTime": 1.08,
+          "endTime": 1.12
+        },
+        {
+          "word": "和",
+          "startTime": 1.24,
+          "endTime": 1.36
+        },
+        {
+          "word": "评",
+          "startTime": 1.36,
+          "endTime": 1.48
+        },
+        {
+          "word": "论",
+          "startTime": 1.48,
+          "endTime": 1.6
+        },
+        {
+          "word": "区",
+          "startTime": 1.6,
+          "endTime": 1.8
+        },
+        {
+          "word": "告",
+          "startTime": 1.8,
+          "endTime": 1.88
+        },
+        {
+          "word": "诉",
+          "startTime": 1.88,
+          "endTime": 2.0
+        },
+        {
+          "word": "我",
+          "startTime": 2.0,
+          "endTime": 2.12
+        },
+        {
+          "word": "。",
+          "startTime": 2.12,
+          "endTime": 2.12
+        }
+      ]
+    },
+    {
+      "id": "sec_05_06",
+      "section_id": "sec_05",
+      "file": "video/public/audio/ep01/clips/sec_05_06.mp3",
+      "duration_sec": 1.161,
+      "default_gap_after_sec": 1.2,
+      "text": "我们下期见。",
+      "words": [
+        {
+          "word": "我",
+          "startTime": 0.0,
+          "endTime": 0.135
+        },
+        {
+          "word": "们",
+          "startTime": 0.135,
+          "endTime": 0.255
+        },
+        {
+          "word": "下",
+          "startTime": 0.295,
+          "endTime": 0.455
+        },
+        {
+          "word": "期",
+          "startTime": 0.455,
+          "endTime": 0.575
+        },
+        {
+          "word": "见",
+          "startTime": 0.655,
+          "endTime": 0.775
+        },
+        {
+          "word": "。",
+          "startTime": 0.775,
+          "endTime": 0.775
+        }
+      ]
+    }
+  ]
+}

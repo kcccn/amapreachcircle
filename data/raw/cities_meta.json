@@ -1,0 +1,7 @@
+{
+  "generated_at": "2026-12-03",
+  "count": 333,
+  "source": "阿里云 DataV 行政区划（高德口径行政区中心点，GCJ-02）",
+  "division_source": "阿里云 DataV 行政区划（高德口径）",
+  "coordinate_note": "源为 GCJ-02，管线调用 Mapbox 前转为 WGS-84；已弃用含大面积错位的 CN_city_2020.csv"
+}

@@ -1,0 +1,5 @@
+{
+  "source": "DataV 现代省级行政区划陆地边界（高精度海岸线，内陆与河口水面由 OSM natural=water 精确挖空）",
+  "provinces": 35,
+  "area_deg2": 965.3182
+}

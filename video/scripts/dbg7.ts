@@ -1,0 +1,14 @@
+import { geoPath } from "d3-geo";
+import ranking from "../src/data/ranking.json";
+import sh from "../src/data/shanghai_boundary.json";
+import { fitScale, projectionAround } from "../src/geo/projection";
+const cs=(ranking as any).cities;
+const big=cs.find((c:any)=>c.rank===1);
+const small=[...cs].filter((c:any)=>c.area_km2>0).sort((a:any,b:any)=>a.area_km2-b.area_km2)[0];
+const f=(c:any)=>({type:"Feature",properties:{},geometry:c.polygon_render});
+const scale=fitScale([f(big),f(small),sh as any] as any,700,400,40);
+const p=projectionAround(big.lng,big.lat,scale,700,400);
+console.log("scale",scale);
+console.log("sh bounds",geoPath(p).bounds(sh as any));
+console.log("big bounds",geoPath(p).bounds(f(big) as any));
+console.log("len",(geoPath(p)(sh as any)||"").length);

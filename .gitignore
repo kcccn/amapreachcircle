@@ -1,0 +1,16 @@
+.env
+node_modules/
+video/out/
+*.mp4
+__pycache__/
+.pytest_cache/
+
+data/raw/osm/
+data/raw/ne/
+data/cache/osm/
+data/cache/
+web/
+audio/
+video/public/
+*.dll
+*.exe
