@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "toy": {
+      "commit": "85bdf0874abcc098b47934345973c1fa82c84b37",
+      "computedHash": "c595d2a6a315adeb902310e461a946c1e954b22f6651f9a8005810c133a88b42",
+      "skillPath": "skills/toy/SKILL.md",
+      "source": "bilibili/toy",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

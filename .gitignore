@@ -12,5 +12,7 @@ data/cache/
 web/
 audio/
 video/public/
+dist/
 *.dll
 *.exe
+data/out/*.log

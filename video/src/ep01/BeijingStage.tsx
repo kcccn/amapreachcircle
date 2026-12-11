@@ -247,6 +247,7 @@ export type BeijingStageProps = {
     commuterDotProgress?: number;
   } | null;
   hud?: "spread" | "diurnal" | "minimal" | "none";
+  hudOpacity?: number;
   chapterLabel?: string;
   originLabel?: string;
   showOriginName?: boolean;
@@ -348,6 +349,7 @@ export const BeijingStage: React.FC<BeijingStageProps> = ({
   poeticArcs = [],
   straightCompare = null,
   hud = "spread",
+  hudOpacity = 1,
   chapterLabel,
   originLabel,
   showOriginName = false,
@@ -1241,7 +1243,7 @@ export const BeijingStage: React.FC<BeijingStageProps> = ({
       })}
 
       {/* 左上与右上旧 HUD 仅在 spread/minimal 模式下显示；diurnal 与 none 模式保持零角落干扰 */}
-      {hud !== "none" && hud !== "diurnal" && (
+      {hud !== "none" && hud !== "diurnal" && hudOpacity > 0.005 && (
         <div
           style={{
             position: "absolute",
@@ -1253,6 +1255,7 @@ export const BeijingStage: React.FC<BeijingStageProps> = ({
             fontFamily: "Inter, 'Noto Sans SC', sans-serif",
             fontVariantNumeric: "tabular-nums",
             pointerEvents: "none",
+            opacity: hudOpacity,
           }}
         >
           <div style={{ width: 3, height: 34, borderRadius: 2, background: accent }} />

@@ -6,6 +6,8 @@ import { MANIFEST, originById } from "../../ep01/data";
 import { clamp, easeInOutCubic, easeOutCubic, lerp } from "../../ep01/geo";
 import { FPS, TIMELINE } from "../../ep01/timeline";
 import { CinemaClock, FocalStat } from "../../ep01/ui";
+import { wordSec } from "../../motion/beats";
+import { CompareBarCard, StepMemoryRail } from "../../motion/primitives";
 
 const LITANG = litangSplitJson as unknown as { north: [number, number][]; south: [number, number][] };
 
@@ -309,9 +311,12 @@ export const Act03_Tiantongyuan: React.FC = () => {
     },
   ];
 
-  // 6. 随讲随现的极简时间焦点（08:00 开场 + 20/35/60 min 阶梯数字，零角落 HUD！）
+  // 6. 随讲随现的极简时间焦点 + 亚里同款“三阶空间记忆轨（20/35/60 min）” + 南北不对称动态对比柱条！
   const clock08Alpha = windowAlpha(t, T_03A_03, T_03A_04 - 0.1, 0.5, 0.4);
   const stepAlpha = windowAlpha(t, T_03A_04 + 0.1, T_03B_03 - 0.3, 0.45, 0.5);
+  const activeStepIdx = t < T_03B_01 ? 0 : t < T_03B_02 ? 1 : 2;
+  const wNorth11 = wordSec("sec_03a_04", "十一", ACT.startSec, T_03A_04 + 3.8);
+  const wSouth6 = wordSec("sec_03a_04", "六公里", ACT.startSec, T_03A_04 + 6.8);
 
   return (
     <div style={{ position: "absolute", inset: 0 }}>
@@ -344,9 +349,35 @@ export const Act03_Tiantongyuan: React.FC = () => {
         value={String(Math.round(spreadMin))}
         unit="min"
         x={1520}
-        y={130}
+        y={104}
         color="#f86874"
         progress={stepAlpha}
+      />
+
+      <StepMemoryRail
+        items={[
+          { id: "s20", title: "20 min", sub: "北 11km · 南 6km", accent: "#38bdf8" },
+          { id: "s35", title: "35 min", sub: "沙河 → 首都机场", accent: "#f59e0b" },
+          { id: "s60", title: "60 min", sub: "绕五环 · 难进城", accent: "#f86874" },
+        ]}
+        activeIdx={activeStepIdx}
+        opacity={stepAlpha}
+        x={1520}
+        y={224}
+      />
+
+      <CompareBarCard
+        kicker="20 分钟 · 南北不对称距离"
+        rows={[
+          { label: "往北 · 小汤山", valueText: "11 km", ratio: 1.0, color: "#38bdf8", atSec: wNorth11 },
+          { label: "往南 · 奥森南园", valueText: "6 km", ratio: 6 / 11, color: "#f86874", atSec: wSouth6 },
+        ]}
+        t={t}
+        appearAt={wNorth11}
+        hideAt={T_03B_01 - 0.2}
+        x={60}
+        y={310}
+        width={330}
       />
     </div>
   );

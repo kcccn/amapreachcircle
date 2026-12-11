@@ -3,6 +3,7 @@ import { Audio, Sequence, staticFile, useCurrentFrame } from "remotion";
 import { clamp } from "../../ep01/geo";
 import { EP01_TOTAL_FRAMES, FPS, TIMELINE } from "../../ep01/timeline";
 import { DocSubtitle } from "../../ep01/ui";
+import { ChapterRail } from "../../motion/primitives";
 import { Act01_Xidan } from "./Act01_Xidan";
 import { Act02_Zhongguancun } from "./Act02_Zhongguancun";
 import { Act03_Tiantongyuan } from "./Act03_Tiantongyuan";
@@ -19,9 +20,10 @@ type SfxEvent = {
 function buildSfxEvents(): SfxEvent[] {
   const c = TIMELINE.clipById;
   return [
-    // Act 01：高频极克制（全幕仅 237 km² 1 次通透共鸣），中低频丝绒质感丰满托底！
+    // Act 01：高频极克制 + 关键弹簧信息图微触点（tick 压低至 0.18 轻柔触感）
     { id: "sfx-01a-launch", src: "audio/ep01/sfx/pulse_start.mp3", atSec: c.sec_01a_02.startSec + 0.3, volume: 0.42 },
     { id: "sfx-01a-expand", src: "audio/ep01/sfx/breath_swell.mp3", atSec: c.sec_01a_02.startSec + 4.8, volume: 0.44 },
+    { id: "sfx-01a-diagram", src: "audio/ep01/sfx/callout_tick.mp3", atSec: c.sec_01a_03.startSec + 0.1, volume: 0.20 },
     { id: "sfx-01b-shift", src: "audio/ep01/sfx/time_shift.mp3", atSec: c.sec_01b_01.startSec - 0.1, volume: 0.38 },
     // 严丝合缝踩在“缩到了二百三十七平方公里”落点：深沉低频重音 + 唯一 1 声通透顿悟共鸣
     { id: "sfx-01b-subdrop", src: "audio/ep01/sfx/sub_drop.mp3", atSec: c.sec_01b_02.startSec + 1.5, volume: 0.50 },
@@ -30,14 +32,14 @@ function buildSfxEvents(): SfxEvent[] {
     { id: "sfx-01b-zoom", src: "audio/ep01/sfx/camera_whoosh.mp3", atSec: c.sec_01b_02.startSec + 2.9, volume: 0.46 },
     // 二环到六环年轮铺开 + 丝滑呼吸：用温暖厚重的丝绒低频膨胀，绝不用尖锐五声音阶
     { id: "sfx-01b-rings", src: "audio/ep01/sfx/breath_swell.mp3", atSec: c.sec_01b_03.startSec + 0.1, volume: 0.46 },
-    // Act 02：丝绒镜头气流 + 深夜舒张低频呼吸膨胀（零高频杂音）
+    // Act 02：丝绒镜头气流 + 深夜舒张低频呼吸膨胀
     { id: "sfx-02-whoosh", src: "audio/ep01/sfx/camera_whoosh.mp3", atSec: c.sec_02_01.startSec, volume: 0.36 },
     { id: "sfx-02-start", src: "audio/ep01/sfx/pulse_start.mp3", atSec: c.sec_02_04.startSec, volume: 0.36 },
     { id: "sfx-02-breath", src: "audio/ep01/sfx/breath_swell.mp3", atSec: c.sec_02_05.startSec + 4.4, volume: 0.46 },
-    // Act 03：镜头推近气流 + 08:00 启音 + 阶梯推进丝绒低频膨胀 + 60m 五环合围轻共鸣（去掉密集高频点击）
+    // Act 03：镜头推近气流 + 08:00 启音 + 三阶切换轻触点 + 阶梯推进丝绒低频膨胀
     { id: "sfx-03-whoosh", src: "audio/ep01/sfx/camera_whoosh.mp3", atSec: c.sec_03a_01.startSec, volume: 0.36 },
     { id: "sfx-03-launch", src: "audio/ep01/sfx/pulse_start.mp3", atSec: c.sec_03a_04.startSec, volume: 0.42 },
-    { id: "sfx-03-spike", src: "audio/ep01/sfx/breath_swell.mp3", atSec: c.sec_03a_04.startSec + 3.6, volume: 0.42 },
+    { id: "sfx-03-spike", src: "audio/ep01/sfx/callout_tick.mp3", atSec: c.sec_03a_04.startSec + 4.2, volume: 0.20 },
     { id: "sfx-03-35m", src: "audio/ep01/sfx/camera_whoosh.mp3", atSec: c.sec_03b_01.startSec, volume: 0.38 },
     { id: "sfx-03-60m", src: "audio/ep01/sfx/breath_swell.mp3", atSec: c.sec_03b_02.startSec + 0.2, volume: 0.44 },
     // Act 04：归家气流 + 15min 启音 + “深夜，城市渐渐安静下来”全图变蓝瞬间精准卡点（纯浑厚低音膨胀，无高音）
@@ -188,7 +190,26 @@ export const EP01_Beijing: React.FC = () => {
         );
       })()}
 
-      {/* 6. 全局电影裸字字幕层 */}
+      {/* 6. 常驻轻盈章节面包屑（空间记忆锚点，片尾数据卡退场） */}
+      {(() => {
+        const ch =
+          globalSec < acts.act_02.startSec
+            ? { idx: "01", label: "尺度 · 西单", accent: "#38bdf8" }
+            : globalSec < acts.act_03.startSec
+            ? { idx: "02", label: "呼吸 · 中关村", accent: "#f59e0b" }
+            : globalSec < acts.act_04.startSec
+            ? { idx: "03", label: "方向 · 天通苑", accent: "#f86874" }
+            : globalSec < acts.act_05.startSec
+            ? { idx: "04", label: "生活 · 归途与深夜", accent: "#a78bfa" }
+            : { idx: "05", label: "你的北京", accent: "#38bdf8" };
+        const endFade = clamp((TIMELINE.clipById.sec_05_03.endSec + 0.3 - globalSec) / 0.6, 0, 1);
+        const startFade = clamp((globalSec - 0.5) / 0.6, 0, 1);
+        // 第 5 幕网页演示期间避让左上角网页胶囊按钮
+        const webHide = globalSec >= acts.act_05.startSec + 3.2 ? 0 : 1;
+        return <ChapterRail index={ch.idx} label={ch.label} accent={ch.accent} opacity={startFade * endFade * webHide} />;
+      })()}
+
+      {/* 7. 全局电影裸字字幕层 */}
       <DocSubtitle segments={TIMELINE.subtitles} globalSec={globalSec} bottom={subBottom} />
     </div>
   );

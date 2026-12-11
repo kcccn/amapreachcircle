@@ -5,7 +5,9 @@ import { MANIFEST, originById } from "../../ep01/data";
 import { areaAt } from "../../ep01/fields";
 import { clamp, easeInOutCubic, easeOutCubic, lerp } from "../../ep01/geo";
 import { FPS, TIMELINE } from "../../ep01/timeline";
-import { CinemaClock, ConceptTag, FocalStat, RatioMatrix38, TimeShiftBanner, TitleOverlay } from "../../ep01/ui";
+import { CinemaClock, FocalStat, RatioMatrix38, TimeShiftBanner, TitleOverlay } from "../../ep01/ui";
+import { wordSec } from "../../motion/beats";
+import { CompareBarCard, IsochroneDiagramModal, WordStaggerPills } from "../../motion/primitives";
 
 const XIDAN = originById("xidan");
 const ACT = TIMELINE.acts.act_01;
@@ -221,7 +223,19 @@ export const Act01_Xidan: React.FC = () => {
   const area0300Alpha = windowAlpha(t, T_01A_02 + 4.5, T_01A_03 - 0.3, 0.55, 0.5);
   const liveArea0300 = Math.round(areaAt(XIDAN, 3, spreadMin));
 
-  const conceptAlpha = windowAlpha(t, T_01A_03 + 0.1, shiftStart - 0.1, 0.55, 0.5);
+  const diagramStart = T_01A_03 + 0.05;
+  const diagramEnd = shiftStart - 0.15;
+
+  // 逐字微节拍：开场 0–8s 三项状态胶囊精准踩在“凌晨三点 / 万籁俱寂 / 几乎没有车”
+  const introPills = [
+    { id: "p-0300", label: "凌晨三点", sub: "03:00", atSec: wordSec("sec_01a_01", "凌晨", ACT.startSec, 0.4), accent: "#38bdf8" },
+    { id: "p-quiet", label: "万籁俱寂", sub: "自由流", atSec: wordSec("sec_01a_01", "万籁", ACT.startSec, 2.2), accent: "#7dd3fc" },
+    { id: "p-nocar", label: "几乎无车", sub: "延时 1.02×", atSec: wordSec("sec_01a_01", "几乎", ACT.startSec, 5.4), accent: "#fde68a" },
+  ];
+
+  // 面积对比柱条（8,928 vs 237 km²）：念到“二百三十七”与“三十八分之一”瞬间精准弹出对比！
+  const w237 = wordSec("sec_01b_02", "二百", ACT.startSec, T_01B_02 + 1.4);
+  const wRatio = wordSec("sec_01b_02", "三十八", ACT.startSec, ratioStart);
 
   const bannerOpacity = windowAlpha(t, shiftStart + 0.1, redLaunch + 0.6, 0.35, 0.45);
   const bannerProgress = easeInOutCubic(clamp((t - (shiftStart + 0.3)) / 1.8, 0, 1));
@@ -276,6 +290,8 @@ export const Act01_Xidan: React.FC = () => {
 
       <CinemaClock timeText="03:00" color="#38bdf8" top={116} size={76} opacity={introClockAlpha} />
 
+      <WordStaggerPills items={introPills} t={t} hideAt={T_01A_02 - 0.2} x={960} y={214} />
+
       <FocalStat
         value={liveArea0300.toLocaleString("en-US")}
         unit="km²"
@@ -285,7 +301,7 @@ export const Act01_Xidan: React.FC = () => {
         progress={area0300Alpha}
       />
 
-      <ConceptTag title="等时圈" sub="用时间衡量的城市边界" opacity={conceptAlpha} />
+      <IsochroneDiagramModal t={t} appearAt={diagramStart} hideAt={diagramEnd} accent="#38bdf8" />
 
       <TimeShiftBanner fromLabel="03:00" toLabel="17:00" progress={bannerProgress} opacity={bannerOpacity} />
 
@@ -293,15 +309,29 @@ export const Act01_Xidan: React.FC = () => {
         value={liveArea1700.toLocaleString("en-US")}
         unit="km²"
         x={1355}
-        y={290}
+        y={250}
         color="#f86874"
         progress={area1700Alpha}
+      />
+
+      <CompareBarCard
+        kicker="1 小时可达面积对比"
+        rows={[
+          { label: "03:00 凌晨", valueText: "8,928 km²", ratio: 1.0, color: "#38bdf8", atSec: w237 },
+          { label: "17:00 晚高峰", valueText: "237 km²", ratio: 237 / 8928, color: "#f86874", atSec: wRatio - 0.15 },
+        ]}
+        t={t}
+        appearAt={w237}
+        hideAt={T_01B_03 - 0.25}
+        x={1355}
+        y={370}
+        width={380}
       />
 
       <RatioMatrix38
         total={ratioFactor}
         x={1358}
-        y={415}
+        y={548}
         progress={matrixAlpha}
         reveal={matrixReveal}
       />

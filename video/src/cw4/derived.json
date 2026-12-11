@@ -1,0 +1,66 @@
+{
+  "tty": {
+    "north_ret_08": 0.8563,
+    "south_ret_08": 0.3165,
+    "total_03": 6858,
+    "total_08": 3475
+  },
+  "hlg": {
+    "north_ret_08": 0.6663,
+    "south_ret_08": 0.1954,
+    "total_03": 6131,
+    "total_08": 2272
+  },
+  "airport": {
+    "hour": 18,
+    "nodes": [
+      {
+        "id": "wks",
+        "name": "五棵松",
+        "wgs": [
+          116.274,
+          39.907
+        ],
+        "min": 25.5
+      },
+      {
+        "id": "ftkjy",
+        "name": "丰台科技园",
+        "wgs": [
+          116.2975,
+          39.8256
+        ],
+        "min": 49.5
+      },
+      {
+        "id": "langfa",
+        "name": "南五环 · 狼垡",
+        "wgs": [
+          116.328,
+          39.786
+        ],
+        "min": 59.2
+      }
+    ],
+    "langfa_to_pkx_km": 31.5,
+    "zgc_to_pkx_km": 53.4
+  },
+  "dinner": {
+    "h03": {
+      "overlap_km2": 6562,
+      "first_meet_min": 15.7,
+      "first_meet_wgs": [
+        116.4819,
+        39.9509
+      ]
+    },
+    "h18": {
+      "overlap_km2": 691,
+      "first_meet_min": 34.7,
+      "first_meet_wgs": [
+        116.4323,
+        40.0157
+      ]
+    }
+  }
+}

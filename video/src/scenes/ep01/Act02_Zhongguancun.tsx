@@ -3,9 +3,12 @@ import { useCurrentFrame } from "remotion";
 import beijingSubwayJson from "../../data/beijing_subway_zgc.json";
 import { BeijingStage, type Callout, type CustomMapPath } from "../../ep01/BeijingStage";
 import { MANIFEST, originById } from "../../ep01/data";
+import { areaAt } from "../../ep01/fields";
 import { clamp, easeInOutCubic, easeOutCubic, lerp } from "../../ep01/geo";
 import { FPS, TIMELINE } from "../../ep01/timeline";
 import { CinemaClock } from "../../ep01/ui";
+import { wordSec } from "../../motion/beats";
+import { MetricTicker, WordStaggerPills } from "../../motion/primitives";
 
 type SubwayLineData = { name: string; color: string; pts: [number, number][]; stations: [number, number][] };
 const SUBWAYS = beijingSubwayJson as unknown as Record<string, SubwayLineData>;
@@ -175,6 +178,27 @@ export const Act02_Zhongguancun: React.FC = () => {
   const isRush = (hour >= 7.2 && hour <= 9.5) || (hour >= 16.5 && hour <= 19.2);
   const clockColor = isRush ? "#f86874" : isNight ? "#38bdf8" : "#f59e0b";
 
+  // 逐词微节拍：中关村开场“写字楼 / 高校 / 第一班地铁 / 深夜格子间”精准踩字弹亮
+  const zgcPills = [
+    { id: "z-office", label: "写字楼", atSec: wordSec("sec_02_02", "写字楼", ACT.startSec, T_02_02 + 1.8), accent: "#38bdf8" },
+    { id: "z-uni", label: "高校", atSec: wordSec("sec_02_02", "高校", ACT.startSec, T_02_02 + 2.8), accent: "#7dd3fc" },
+    { id: "z-sub", label: "第一班地铁", atSec: wordSec("sec_02_03", "地铁", ACT.startSec, T_02_03 + 1.2), accent: "#22d3ee" },
+    { id: "z-light", label: "深夜格子间", atSec: wordSec("sec_02_03", "格子间", ACT.startSec, T_02_03 + 3.2), accent: "#fbbf24" },
+  ];
+
+  // 24h 实时状态锚点与可达面积百分比条（让观众观察 24h 呼吸时持续有量化反馈！）
+  const zgcLiveArea = areaAt(ZGC, hour, spreadMin);
+  const zgcMaxArea = ZGC.areas_24[3][5];
+  const zgcRatio = clamp(zgcLiveArea / Math.max(1, zgcMaxArea), 0, 1);
+  const stateBadge =
+    hour >= 7.2 && hour <= 9.5
+      ? "早高峰急缩"
+      : hour >= 16.5 && hour <= 19.2
+      ? "晚高峰极值"
+      : isNight
+      ? "深夜舒张"
+      : "午间回弹";
+
   return (
     <div style={{ position: "absolute", inset: 0 }}>
       <BeijingStage
@@ -199,7 +223,20 @@ export const Act02_Zhongguancun: React.FC = () => {
         diurnalOpacity={diurnalAlpha}
       />
 
+      <WordStaggerPills items={zgcPills} t={t} hideAt={T_02_04 + 0.1} x={960} y={84} />
+
       <CinemaClock timeText={timeText} color={clockColor} top={52} size={56} opacity={clockAlpha} />
+
+      <MetricTicker
+        badge={stateBadge}
+        valueText={`${Math.round(zgcLiveArea).toLocaleString("en-US")} km²`}
+        ratio={zgcRatio}
+        ratioLabel={`峰值 ${Math.round(zgcRatio * 100)}%`}
+        color={clockColor}
+        opacity={clockAlpha}
+        x={1554}
+        y={42}
+      />
     </div>
   );
 };

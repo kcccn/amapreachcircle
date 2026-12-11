@@ -25,6 +25,12 @@ import { Act02_Zhongguancun } from "./scenes/ep01/Act02_Zhongguancun";
 import { Act03_Tiantongyuan } from "./scenes/ep01/Act03_Tiantongyuan";
 import { Act04_EveningNight } from "./scenes/ep01/Act04_EveningNight";
 import { Act05_Outro } from "./scenes/ep01/Act05_Outro";
+import { ACT05_V2_FRAMES, Act05_Outro_V2 } from "./scenes/ep01/Act05_Outro_V2";
+import { EP01Cover } from "./scenes/ep01/EP01Cover";
+import { CW_FPS, CW_TOTAL_FRAMES } from "./commute_wars/beats";
+import { CommuteWarsRoot } from "./commute_wars/CommuteWarsRoot";
+import { CW4Root } from "./cw4/CW4Root";
+import { CW5Root } from "./cw5/CW5Root";
 
 const data = ranking as unknown as Ranking;
 
@@ -125,6 +131,49 @@ export const RemotionRoot: React.FC = () => {
         component={Act05_Outro}
         durationInFrames={EP01_TIMELINE.acts.act_05.durationFrames}
         fps={30}
+        width={1920}
+        height={1080}
+      />
+      <Composition
+        id="EP01-Act05-V2"
+        component={Act05_Outro_V2}
+        durationInFrames={ACT05_V2_FRAMES}
+        fps={30}
+        width={1920}
+        height={1080}
+      />
+      <Composition
+        id="EP01-Cover"
+        component={EP01Cover}
+        durationInFrames={1}
+        fps={30}
+        width={1920}
+        height={1080}
+      />
+
+      {/* 《北京通勤大作战》2分51秒高燃战线推进版 */}
+      <Composition
+        id="CommuteWars-Beijing"
+        component={CommuteWarsRoot}
+        durationInFrames={CW_TOTAL_FRAMES}
+        fps={CW_FPS}
+        width={1920}
+        height={1080}
+      />
+      {/* 《北京通勤大作战》v4 重制版 */}
+      <Composition
+        id="CommuteWars-Beijing-v4"
+        component={CW4Root}
+        durationInFrames={CW_TOTAL_FRAMES}
+        fps={CW_FPS}
+        width={1920}
+        height={1080}
+      />
+      <Composition
+        id="CommuteWars-Beijing-v5"
+        component={CW5Root}
+        durationInFrames={CW_TOTAL_FRAMES}
+        fps={CW_FPS}
         width={1920}
         height={1080}
       />

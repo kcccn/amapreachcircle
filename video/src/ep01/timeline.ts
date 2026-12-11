@@ -45,15 +45,15 @@ export const GAP_OVERRIDES: Partial<Record<string, number>> = {
   sec_05_03: 5.5, // 互动网页说完后留出 5.5s 静默音乐 + 数据来源与致谢卡收尾
 };
 
-/** 镜头块（section）之间的额外呼吸转场时长（秒） */
+/** 镜头块（section）之间的呼吸转场时长（秒）：收紧常规切场消除拖沓，保留高潮留白 */
 export const SECTION_TRANSITION_GAP: Record<SectionId, number> = {
-  sec_01a: 1.0,
-  sec_01b: 1.3,
-  sec_02: 1.3,
-  sec_03a: 0.5,
-  sec_03b: 1.3,
-  sec_04a: 1.2,
-  sec_04b: 1.3,
+  sec_01a: 0.75,
+  sec_01b: 0.9,
+  sec_02: 0.9,
+  sec_03a: 0.4,
+  sec_03b: 0.9,
+  sec_04a: 0.95,
+  sec_04b: 1.0,
   sec_05: 0.0,
 };
 
@@ -135,11 +135,11 @@ function splitClipToSubtitles(clip: ScheduledClip): SubtitleSegment[] {
     clauses.push({ text: buf.trim(), startSec: s0 ?? clip.startSec, endSec: e0 });
   }
 
-  // 把过短的相邻意群合并（总长 <= 22 字），保证单行舒展不碎片化
+  // 高密度短字幕（总长 <= 13 字）：一眼扫完，与 1.5–2.5s 画面微动效同频切屏
   const merged: SubtitleSegment[] = [];
   for (const c of clauses) {
     const prev = merged[merged.length - 1];
-    if (prev && prev.text.length + c.text.length + 1 <= 22 && c.startSec - prev.endSec < 0.75) {
+    if (prev && prev.text.length + c.text.length + 1 <= 13 && c.startSec - prev.endSec < 0.55) {
       prev.text = `${prev.text}  ${c.text}`;
       prev.endSec = c.endSec;
     } else {
@@ -169,7 +169,8 @@ function buildTimeline() {
     }
     const startSec = cursor;
     const endSec = startSec + rc.duration_sec;
-    const gapAfterSec = GAP_OVERRIDES[rc.id] ?? rc.default_gap_after_sec;
+    // 普通句间空白收紧至 <= 0.55s，刻意留白由 GAP_OVERRIDES 精准控制
+    const gapAfterSec = GAP_OVERRIDES[rc.id] ?? Math.min(rc.default_gap_after_sec, 0.55);
     const audioSrc = rc.file.replace(/^video\/public\//, "");
 
     const globalWords: WordTiming[] = rc.words.map((w) => ({

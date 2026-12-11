@@ -5,6 +5,8 @@ import { MANIFEST, originById } from "../../ep01/data";
 import { clamp, easeInOutCubic, easeOutCubic, lerp } from "../../ep01/geo";
 import { FPS, TIMELINE } from "../../ep01/timeline";
 import { CinemaClock, FocalStat } from "../../ep01/ui";
+import { wordSec } from "../../motion/beats";
+import { CompareBarCard, EditorialVignetteStack, WordStaggerPills } from "../../motion/primitives";
 
 const GUOMAO = originById("guomao");
 const WANGJING = originById("wangjing");
@@ -215,6 +217,33 @@ export const Act04_EveningNight: React.FC = () => {
   const flowTimeText = `${String(hh).padStart(2, "0")}:${String(mm).padStart(2, "0")}`;
   const flowClockColor = "#38bdf8";
 
+  // 逐词微节拍 1：04a_01 三大商圈（国贸 / 望京 / 金融街）顶部状态胶囊同步点亮，nightBlueAt 瞬间退场！
+  const hubPills = [
+    { id: "h-gm", label: "国贸", atSec: wordSec("sec_04a_01", "国贸", ACT.startSec, T_04A_01 + 4.0), accent: "#fbbf24" },
+    { id: "h-wj", label: "望京", atSec: wordSec("sec_04a_01", "望京", ACT.startSec, T_04A_01 + 4.8), accent: "#f86874" },
+    { id: "h-jrj", label: "金融街", atSec: wordSec("sec_04a_01", "金融街", ACT.startSec, T_04A_01 + 5.4), accent: "#a78bfa" },
+  ];
+
+  // 逐词微节拍 2：04a_02 两群人的归家时间对比条（15 min 晚饭 vs 60 min 五环车流）
+  const wDinner = wordSec("sec_04a_02", "十几分钟", ACT.startSec, T_04A_02 + 0.5);
+  const wRing5Hr = wordSec("sec_04a_02", "五环", ACT.startSec, expandTo60At);
+
+  // 逐词微节拍 3：04b_02 “上班 / 上学 / 见朋友 / 赴约会”四枚轻柔胶囊逐词弹亮，念到“收缩”瞬间收走！
+  const wShrink = wordSec("sec_04b_02", "收缩", ACT.startSec, T_04B_02 + 10.1);
+  const wakePills = [
+    { id: "wk-1", label: "上班", atSec: wordSec("sec_04b_02", "上班", ACT.startSec, T_04B_02 + 3.5), accent: "#f59e0b" },
+    { id: "wk-2", label: "上学", atSec: wordSec("sec_04b_02", "上学", ACT.startSec, T_04B_02 + 4.2), accent: "#f59e0b" },
+    { id: "wk-3", label: "见朋友", atSec: wordSec("sec_04b_02", "见朋友", ACT.startSec, T_04B_02 + 5.5), accent: "#fb923c" },
+    { id: "wk-4", label: "赴约会", atSec: wordSec("sec_04b_02", "约会", ACT.startSec, T_04B_02 + 7.8), accent: "#f86874" },
+  ];
+
+  // 逐词微节拍 4：04b_03 “一个人的北京”三张克制电影感生活微卡，与三条航线同步轻浮
+  const lifeVignettes = [
+    { id: "lv-1", tag: "COMMUTE", title: "出租屋 ↔ 写字楼 · 20 公里", atSec: wordSec("sec_04b_03", "出租屋", ACT.startSec, T_04B_03 + 1.4), accent: "#38bdf8" },
+    { id: "lv-2", tag: "WEEKEND", title: "周末才有机会去的公园", atSec: wordSec("sec_04b_03", "公园", ACT.startSec, T_04B_03 + 5.2), accent: "#fbbf24" },
+    { id: "lv-3", tag: "DISTANCE", title: "同城 · 很久没见的朋友", atSec: wordSec("sec_04b_03", "身处", ACT.startSec, T_04B_03 + 8.5), accent: "#a78bfa" },
+  ];
+
   return (
     <div style={{ position: "absolute", inset: 0 }}>
       <BeijingStage
@@ -238,6 +267,26 @@ export const Act04_EveningNight: React.FC = () => {
         poeticArcs={poeticArcs}
         hud="none"
       />
+
+      {useMultiTint && <WordStaggerPills items={hubPills} t={t} hideAt={nightBlueAt - 0.1} x={960} y={148} />}
+
+      <CompareBarCard
+        kicker="晚高峰 · 两种归家尺度"
+        rows={[
+          { label: "赶得上晚饭", valueText: "15 min", ratio: 0.25, color: "#fde68a", atSec: wDinner },
+          { label: "五环车流里", valueText: "60 min", ratio: 1.0, color: "#f86874", atSec: wRing5Hr },
+        ]}
+        t={t}
+        appearAt={wDinner}
+        hideAt={nightBlueAt - 0.1}
+        x={56}
+        y={286}
+        width={320}
+      />
+
+      <WordStaggerPills items={wakePills} t={t} hideAt={wShrink - 0.15} x={960} y={108} />
+
+      <EditorialVignetteStack items={lifeVignettes} t={t} hideAt={T_04B_04 + 1.0} x={56} y={248} />
 
       <FocalStat
         value={String(commuteMin)}

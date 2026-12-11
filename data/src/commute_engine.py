@@ -194,53 +194,61 @@ def build_city_graph(city_key):
     t0 = time.perf_counter()
     print(f"[{city_key}] 扫描 PBF 提取路网与红绿灯...", flush=True)
 
-    class Pass1(osmium.SimpleHandler):
-        def __init__(self):
-            super().__init__()
-            self.sig_ids = set()
-            self.ways = []
-            self.needed_nodes = set()
+    import gc
 
-        def node(self, n):
-            if not n.location.valid():
-                return
-            lo, la = n.location.lon, n.location.lat
-            if min_lon <= lo <= max_lon and min_lat <= la <= max_lat:
-                if n.tags.get("highway") == "traffic_signals":
-                    self.sig_ids.add(n.id)
-
-        def way(self, w):
-            hw = w.tags.get("highway")
-            if hw not in CLASS_ID:
-                return
-            if w.tags.get("access") in EXCLUDE_ACCESS or w.tags.get("motor_vehicle") in EXCLUDE_ACCESS:
-                return
-            nids = [nd.ref for nd in w.nodes]
-            if len(nids) < 2:
-                return
-            spd = parse_maxspeed(w.tags.get("maxspeed"), hw) * MAXSPEED_DISCOUNT[hw]
-            ow = w.tags.get("oneway", "")
-            is_ow = (ow in ("yes", "true", "1")) or (hw in ("motorway", "motorway_link") and ow != "no")
-            rev_ow = ow == "-1"
-            self.ways.append((nids, CLASS_ID[hw], spd, is_ow, rev_ow))
-            self.needed_nodes.update(nids)
-
-    p1 = Pass1()
-    p1.apply_file(str(PBF), locations=False)
-
+    sig_ids = set()
+    ways = []
     node_coords = {}
 
-    class Pass2(osmium.SimpleHandler):
-        def node(self, n):
-            if n.id in p1.needed_nodes and n.location.valid():
-                lo, la = n.location.lon, n.location.lat
-                if min_lon <= lo <= max_lon and min_lat <= la <= max_lat:
-                    node_coords[n.id] = (lo, la)
-
-    Pass2().apply_file(str(PBF), locations=False)
+    gc.disable()
+    try:
+        fp = (
+            osmium.FileProcessor(str(PBF))
+            .with_locations("flex_mem")
+            .with_filter(osmium.filter.KeyFilter("highway"))
+        )
+        for o in fp:
+            if o.is_node():
+                if o.tags.get("highway") == "traffic_signals" and o.location.valid():
+                    lo, la = o.location.lon, o.location.lat
+                    if min_lon <= lo <= max_lon and min_lat <= la <= max_lat:
+                        sig_ids.add(o.id)
+            elif o.is_way():
+                hw = o.tags.get("highway")
+                if hw not in CLASS_ID:
+                    continue
+                if o.tags.get("access") in EXCLUDE_ACCESS or o.tags.get("motor_vehicle") in EXCLUDE_ACCESS:
+                    continue
+                nds = o.nodes
+                if len(nds) < 2:
+                    continue
+                # 快速首尾/任一节点 bbox 过滤（C++ flex_mem 已填好坐标）
+                in_box = False
+                raw_nids = []
+                pts = []
+                for nd in nds:
+                    if not nd.location.valid():
+                        continue
+                    lo, la = nd.location.lon, nd.location.lat
+                    raw_nids.append(nd.ref)
+                    pts.append((lo, la))
+                    if min_lon <= lo <= max_lon and min_lat <= la <= max_lat:
+                        in_box = True
+                if not in_box or len(raw_nids) < 2:
+                    continue
+                for nid, (lo, la) in zip(raw_nids, pts):
+                    if min_lon <= lo <= max_lon and min_lat <= la <= max_lat:
+                        node_coords[nid] = (lo, la)
+                spd = parse_maxspeed(o.tags.get("maxspeed"), hw) * MAXSPEED_DISCOUNT[hw]
+                ow = o.tags.get("oneway", "")
+                is_ow = (ow in ("yes", "true", "1")) or (hw in ("motorway", "motorway_link") and ow != "no")
+                rev_ow = ow == "-1"
+                ways.append((raw_nids, CLASS_ID[hw], spd, is_ow, rev_ow))
+    finally:
+        gc.enable()
 
     # 80m 空间去重红绿灯
-    sig_list = [nid for nid in p1.sig_ids if nid in node_coords]
+    sig_list = [nid for nid in sig_ids if nid in node_coords]
     dedup_sig = set()
     if sig_list:
         s_xy = np.array([((node_coords[nid][0] - clon) * 111320.0 * cos_lat,
@@ -258,7 +266,7 @@ def build_city_graph(city_key):
     coords = np.array([node_coords[nid] for nid in node_coords.keys()], dtype=np.float32)
 
     u_list, v_list, t_drive_l, has_sig_l, cls_l = [], [], [], [], []
-    for nids, cid, spd_kmh, is_ow, rev_ow in p1.ways:
+    for nids, cid, spd_kmh, is_ow, rev_ow in ways:
         mps = spd_kmh / 3.6
         for a, b in zip(nids[:-1], nids[1:]):
             if a not in nid_to_idx or b not in nid_to_idx:
