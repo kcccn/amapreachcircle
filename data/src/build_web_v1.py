@@ -237,6 +237,9 @@ def main():
                 arr.append(round(float(v) / 60.0, 1) if (np.isfinite(v) and v <= MAX_SEC) else None)
             lm_times_24[other["id"]] = arr
 
+        a03 = areas_24[3][-1]
+        a18 = areas_24[18][-1]
+        shrink = round((1.0 - a18 / a03) * 100.0, 1) if a03 > 0 else 0.0
         manifest_origins.append({
             "id": oid,
             "name": orig["name"],
@@ -245,6 +248,9 @@ def main():
             "bbox_wgs": [round(float(min_lon), 5), round(float(min_lat), 5), round(float(max_lon), 5), round(float(max_lat), 5)],
             "areas_24": areas_24,  # 24 x 6 (10,20,30,40,50,60 min km²)
             "to_landmarks": lm_times_24,
+            "area_0300_60m": a03,
+            "area_1800_60m": a18,
+            "shrink_pct_1800": shrink,
         })
         print(f"  [{i+1:2d}/{len(PRESET_ORIGINS)}] {orig['name']:6s} ({oid:10s}) | 03:00={areas_24[3][-1]:6.0f} km² -> 18:00={areas_24[18][-1]:5.0f} km² ({time.perf_counter()-ts:.2f}s)", flush=True)
 
@@ -254,7 +260,7 @@ def main():
         "grid_size": GRID_SIZE,
         "hours": hours,
         "diurnal_delay": [round(float(np.interp(h, ce.DIURNAL_HOURS, d_curve)), 2) for h in hours],
-        "engine": "BPR-v4 (b=4, L=3km, alpha=0.12)",
+        "engine": "BPR-v5 (b=4, L=4km, tanh^0.9, alpha=0.24/pm0.25)",
         "citation": cfg["report_citation"],
         "origins": manifest_origins,
     }

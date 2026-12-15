@@ -1,14 +1,13 @@
-"""真实通勤 BPR 极简引擎 v4（3 物理标量 + 零城市中心 + 原生 C -O3 多线程内核）。
+"""真实通勤 BPR 引擎 v5（跨城通用自由流补灯 + 核心饱和密度场 + 均值守恒不对称潮汐 + 原生 C -O3 内核）。
 
 核心特性：
-1. 底层自由流：OSM 路网巡航车速 + 80m 去重红绿灯 10s 期望延误（北京五环内 VKT 46.3 km/h）。
-2. BPR 路阻函数（经典 b = 4）：edge_mult = 1 + a * (rho(x) * beta(cls) * q(t) * (1 + alpha * tidal(t) * grad_out))^4
-   - rho(x)：直接由 OSM 主干道长度核密度（L = 3.0 km）长出，天然支持多中心城市，无需手填市中心；
-   - grad_out：平滑密度场的负梯度方向（-∇ρ），自动识别早进城 / 晚出城潮汐；
-   - beta(cls)：仅 3 组道路等级（封闭高速/快速、信号干道、支路）；
-   - a：由建成区（rho > 0.75）随机 OD 自动迭代校准至报告高峰延时指数，零手工微调。
-3. 原生 C -O3 内核（td_dijkstra.dll）+ ctypes 释放 GIL 多线程并行：24 小时 24 帧仅 ~0.9 秒（~38 ms/帧）。
-4. 北京 5 对正交走廊（10 路、140 个周三实测点）综合 MAPE = 12.5%（各走廊 11.3%–14.3%）。
+1. 底层自由流：OSM 路网巡航车速 × 通用巡航系数 (1.14) + 自动平面交叉口/80m 去重红绿灯 14s 期望延误。
+2. BPR 路阻函数（b = 4）：edge_mult = 1 + a * (tanh(rho/p95)^0.90 * beta(cls) * q_adj(t) * (1 + alpha * tidal(t) * grad_out))^4
+   - rho(x)：OSM 主干道长度核密度（L = 4.0 km），经 tanh 饱和压缩抑制核心区 4 次方过冲并保持多中心特征；
+   - grad_out：平滑密度场负梯度方向（-∇ρ），自动识别早进城 (-1.0) / 晚出城 (+0.25) 不对称潮汐（覆盖全干道并作 Jensen 均值守恒校正）；
+   - beta(cls)：3 组道路等级权重（高速/快速、信号干道、支路）；
+   - a：由核心建成区（rho > 0.92）随机 OD 阻尼迭代自动校准至高峰延时指标，零手工微调。
+3. 原生 C -O3 内核（td_dijkstra.dll）+ ctypes 释放 GIL 多线程并行。
 
 用法（在 reach_engine conda 环境下）：
   python -X utf8 data/src/commute_engine.py --city beijing --build-graph
@@ -22,6 +21,7 @@ import json
 import math
 import re
 import time
+from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -74,13 +74,17 @@ MAXSPEED_DISCOUNT = {
     "tertiary": 0.80, "tertiary_link": 0.78,
     "unclassified": 0.78, "residential": 0.75, "living_street": 0.70,
 }
-SIGNAL_DELAY_SEC = 10.0
+SIGNAL_DELAY_SEC = 14.0
 SIGNAL_DEDUP_M = 80.0
+FREEFLOW_PACE_FACTOR = 1.14  # 通用巡航车速系数（对齐夜间 03:00 高速与地面干道实测节奏）
 EXCLUDE_ACCESS = {"no", "private", "military", "agricultural", "forestry"}
 
-# ---- BPR 极简 3 标量物理模型（跨城市通用）----
-BPR_L_KM = 3.0       # 空间密度场 KDE 带宽（km）
-BPR_ALPHA = 0.12     # 潮汐方向强度（进入 BPR 4 次方内）
+# ---- BPR 跨城市通用物理模型 v5 ----
+BPR_L_KM = 4.0              # 空间密度场 KDE 带宽（km）
+BPR_GAMMA = 0.90            # 核心饱和 tanh(rho)^gamma 指数
+BPR_ALPHA = 0.24            # 潮汐方向强度（进入 BPR 4 次方内，并作 Jensen 均值守恒）
+BPR_PM_TIDAL_SCALE = 0.25   # 晚高峰净方向潮汐弱于早高峰（1.0 vs 0.25）
+CALIB_RHO_THRESHOLD = 0.92  # 核心建成区阈值（对齐报告高峰延时指数）
 # 3 组道路等级比值：封闭高速/快速(1.05)、信号干道(1.00/0.96)、支路(0.90/0.85)
 BPR_BETA = np.array([
     1.05, 1.05, 1.05, 1.05,  # motorway, trunk
@@ -88,15 +92,21 @@ BPR_BETA = np.array([
     0.90, 0.90, 0.88, 0.85, 0.85,  # tertiary & local
 ], dtype=np.float32)
 
-# ---- 24 小时典型工作日分时延时曲线（输入数据：来自城市交通报告）----
+# ---- 24 小时典型工作日分时延时曲线（累计多日实测曲线插值）----
 DIURNAL_HOURS = np.array([
     0.0, 1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 8.5, 9.0, 10.0, 11.0,
     12.0, 13.0, 14.0, 15.0, 16.0, 17.0, 17.5, 18.0, 18.5, 19.0, 20.0, 21.0, 22.0, 23.0, 24.0,
 ], dtype=np.float64)
-DIURNAL_DELAY_BEIJING = np.array([
-    1.00, 1.00, 1.00, 1.00, 1.00, 1.00, 1.03, 1.45, 1.88, 1.86, 1.72, 1.42, 1.25,
-    1.18, 1.22, 1.26, 1.34, 1.55, 1.98, 2.08, 2.04, 1.84, 1.50, 1.24, 1.16, 1.12, 1.04, 1.00,
-], dtype=np.float64)
+DIURNAL_DELAY_BEIJING = np.interp(
+    DIURNAL_HOURS,
+    [0, 3, 6, 6.5, 7, 7.5, 8, 8.5, 9, 9.5, 10.5, 12, 14, 16, 17, 17.5, 18, 19, 21, 22.5, 24],
+    [1.00, 1.00, 1.05, 1.29, 1.79, 2.11, 2.01, 1.93, 1.97, 1.79, 1.45, 1.29, 1.38, 1.54, 2.40, 2.46, 2.26, 1.65, 1.20, 1.11, 1.00],
+)
+DIURNAL_DELAY_SHANGHAI = np.interp(
+    DIURNAL_HOURS,
+    [0, 3, 6, 6.5, 7, 7.5, 8, 8.5, 9, 9.5, 10.5, 12, 14, 16, 17, 17.5, 18, 18.5, 19, 19.5, 21, 22.5, 24],
+    [1.00, 1.00, 1.03, 1.16, 1.52, 1.69, 1.72, 1.58, 1.41, 1.36, 1.28, 1.22, 1.35, 1.35, 1.88, 1.85, 1.73, 1.50, 1.40, 1.24, 1.11, 1.06, 1.00],
+)
 
 CITIES = {
     "beijing": {
@@ -105,8 +115,8 @@ CITIES = {
         "bbox_center_wgs": (116.3974, 39.9087),  # 仅用于裁剪 PBF 框，不参与拥堵计算
         "radius_deg": 1.15,
         "diurnal_delay": DIURNAL_DELAY_BEIJING,
-        "target_1800_delay": 2.04,
-        "report_citation": "高德地图《中国主要城市交通分析报告》北京分时延时曲线 + 5 走廊 140 点周三实测校验 (MAPE 12.5%)",
+        "target_1800_delay": 2.26,
+        "report_citation": "多日 11 对正交走廊全天高德实测分时曲线 + BPR-v5 跨城物理校准",
         "origins": {
             "bj_zgc": {"name": "中关村", "wgs": (116.3105, 39.9834)},
             "bj_gm":  {"name": "国贸CBD", "wgs": (116.4560, 39.9085)},
@@ -126,7 +136,34 @@ CITIES = {
             ("昌平城区",   116.2310, 40.2207),
             ("房山良乡",   116.1430, 39.7350),
         ],
-    }
+    },
+    "shanghai": {
+        "adcode": "310100",
+        "name": "上海市",
+        "bbox_center_wgs": (121.4737, 31.2304),
+        "radius_deg": 0.90,
+        "diurnal_delay": DIURNAL_DELAY_SHANGHAI,
+        "target_1800_delay": 1.73,
+        "report_citation": "多日 12 对正交走廊全天高德实测分时曲线 + BPR-v5 跨城物理校准",
+        "origins": {
+            "sh_ljz":  {"name": "陆家嘴", "wgs": (121.5017, 31.2382)},
+            "sh_rmgc": {"name": "人民广场", "wgs": (121.4737, 31.2304)},
+        },
+        "landmarks": [
+            ("陆家嘴",     121.5017, 31.2382),
+            ("人民广场",   121.4737, 31.2304),
+            ("徐家汇",     121.4368, 31.1956),
+            ("张江科学城", 121.5877, 31.2019),
+            ("五角场",     121.5146, 31.3001),
+            ("虹桥枢纽",   121.3202, 31.1941),
+            ("浦东机场",   121.8057, 31.1497),
+            ("莘庄",       121.3853, 31.1112),
+            ("嘉定新城",   121.2545, 31.3296),
+            ("松江新城",   121.2306, 31.0308),
+            ("青浦新城",   121.1242, 31.1506),
+            ("大宁国际",   121.4518, 31.2804),
+        ],
+    },
 }
 
 
@@ -161,12 +198,12 @@ def fmt_hhmm(sec):
 
 
 def tidal_sign(clock_sec):
-    """早高峰进城 (-1.0)，晚高峰出城 (+1.0)，平峰/夜间 (0.0)。"""
+    """早高峰强进城 (-1.0)，晚高峰弱出城 (+BPR_PM_TIDAL_SCALE)，平峰/夜间 (0.0)。"""
     h = (clock_sec % 86400.0) / 3600.0
     if 6.5 <= h <= 11.0:
         return -float(np.interp(h, [6.5, 7.5, 9.5, 11.0], [0.0, 1.0, 1.0, 0.0]))
     if 15.5 <= h <= 20.5:
-        return float(np.interp(h, [15.5, 16.75, 19.0, 20.5], [0.0, 1.0, 1.0, 0.0]))
+        return BPR_PM_TIDAL_SCALE * float(np.interp(h, [15.5, 16.75, 19.0, 20.5], [0.0, 1.0, 1.0, 0.0]))
     return 0.0
 
 
@@ -304,6 +341,47 @@ def build_city_graph(city_key):
     print(f"[{city_key}] 建图完成: {n:,} 节点, {len(indices):,} 边, {len(dedup_sig):,} 去重红绿灯 ({time.perf_counter()-t0:.1f}s) -> {out_p}", flush=True)
 
 
+def detect_surface_intersections(coords, u_all, indices, cls, has_sig):
+    """物理推导补灯：识别地面干道(primary/secondary/tertiary: cls 4..9)的平面交叉口(无向邻居>=3)，80m 去重。"""
+    n = len(coords)
+    is_surf = (cls >= 4) & (cls <= 9)
+    has_exp = np.zeros(n, dtype=bool)
+    exp = cls <= 3
+    has_exp[u_all[exp]] = True
+    has_exp[indices[exp]] = True
+
+    su, sv = u_all[is_surf], indices[is_surf]
+    uniq = np.unique(np.minimum(su, sv).astype(np.int64) * n + np.maximum(su, sv).astype(np.int64))
+    ua, ub = (uniq // n).astype(np.int32), (uniq % n).astype(np.int32)
+    deg = np.bincount(ua, minlength=n) + np.bincount(ub, minlength=n)
+
+    cand = np.where((deg >= 3) & (~has_exp))[0]
+    if len(cand) == 0:
+        return has_sig
+
+    mlon, mlat = float(np.median(coords[:, 0])), float(np.median(coords[:, 1]))
+    cos_lat = math.cos(math.radians(mlat))
+    c_xy = np.column_stack([(coords[cand, 0] - mlon) * 111320.0 * cos_lat, (coords[cand, 1] - mlat) * 110540.0])
+    tree = cKDTree(c_xy)
+    adj = defaultdict(list)
+    for i, j in tree.query_pairs(SIGNAL_DEDUP_M):
+        adj[i].append(j)
+        adj[j].append(i)
+
+    visited = np.zeros(len(cand), dtype=bool)
+    is_inter = np.zeros(n, dtype=bool)
+    for idx_i in np.argsort(-deg[cand]):
+        if visited[idx_i]:
+            continue
+        is_inter[cand[idx_i]] = True
+        visited[idx_i] = True
+        for j in adj.get(int(idx_i), ()):
+            visited[j] = True
+
+    auto_sig = np.where(is_surf & is_inter[indices], 1, 0).astype(np.uint8)
+    return np.maximum(has_sig, auto_sig)
+
+
 def upgrade_legacy_npz_in_memory(g, ref_wgs):
     coords, indptr, indices, cls = g["coords"], g["indptr"], g["indices"], g["cls"]
     clon, clat = ref_wgs
@@ -315,16 +393,20 @@ def upgrade_legacy_npz_in_memory(g, ref_wgs):
     ).astype(np.float32)
 
     if "t_drive" in g and "has_sig" in g:
-        return (g["t_drive"] + g["has_sig"] * SIGNAL_DELAY_SEC).astype(np.float32), edge_len, u_all
+        t_drive = g["t_drive"].astype(np.float32)
+        has_sig = g["has_sig"]
+    else:
+        old_eff = np.array([90.0, 38.25, 61.2, 30.4, 33.6, 21.0, 22.3, 15.0, 16.8, 13.2, 14.4, 10.4, 8.25], dtype=np.float32)
+        new_eff = np.array([DEFAULT_SPEED[k] * MAXSPEED_DISCOUNT[k] for k in CLASS_LIST], dtype=np.float32)
+        t_old = g["t_free"]
+        est_drive = edge_len / (old_eff[cls] / 3.6)
+        est_sig = np.clip(t_old - est_drive, 0.0, 12.0)
+        t_drive = (np.maximum(0.2, t_old - est_sig) * (old_eff / new_eff)[cls]).astype(np.float32)
+        has_sig = (est_sig > 5.0).astype(np.uint8)
 
-    old_eff = np.array([90.0, 38.25, 61.2, 30.4, 33.6, 21.0, 22.3, 15.0, 16.8, 13.2, 14.4, 10.4, 8.25], dtype=np.float32)
-    new_eff = np.array([DEFAULT_SPEED[k] * MAXSPEED_DISCOUNT[k] for k in CLASS_LIST], dtype=np.float32)
-    ratio = old_eff / new_eff
-    t_old = g["t_free"]
-    est_drive = edge_len / (old_eff[cls] / 3.6)
-    est_sig = np.clip(t_old - est_drive, 0.0, 12.0)
-    t_free = np.maximum(0.2, t_old - est_sig) * ratio[cls] + est_sig
-    return t_free.astype(np.float32), edge_len, u_all
+    merged_sig = detect_surface_intersections(coords, u_all, indices, cls, has_sig)
+    t_free = (t_drive * FREEFLOW_PACE_FACTOR + merged_sig * SIGNAL_DELAY_SEC).astype(np.float32)
+    return np.ascontiguousarray(t_free, dtype=np.float32), edge_len, u_all
 
 
 def build_bpr_fields(coords, indptr, indices, cls, edge_len, u_all):
@@ -348,9 +430,10 @@ def build_bpr_fields(coords, indptr, indices, cls, edge_len, u_all):
     kde = gaussian_filter(H, sigma=BPR_L_KM / RES)
     urban_vals = kde[kde > 0.5]
     p95 = float(np.percentile(urban_vals, 95)) if len(urban_vals) > 0 else float(kde.max() + 1e-6)
-    rho_grid = kde / p95
+    rho_raw = np.maximum(0.0, kde / p95)
+    rho_grid = np.power(np.tanh(rho_raw), BPR_GAMMA)
 
-    kde_macro = gaussian_filter(H, sigma=8.0 / RES)
+    kde_macro = gaussian_filter(H, sigma=max(8.0, BPR_L_KM * 2.0) / RES)
     gx, gy = np.gradient(-kde_macro, RES)
     gn = np.hypot(gx, gy) + 1e-6
     gx /= gn
@@ -367,11 +450,11 @@ def build_bpr_fields(coords, indptr, indices, cls, edge_len, u_all):
     grad_out = ((dx / dn) * gx[ix, iy] + (dy / dn) * gy[ix, iy]).astype(np.float32)
 
     rho_eff = np.ascontiguousarray(rho_grid[ix, iy].astype(np.float32) * BPR_BETA[cls], dtype=np.float32)
-    tidal_eff = np.ascontiguousarray(np.where(cls <= 5, BPR_ALPHA * grad_out, 0.0), dtype=np.float32)
+    tidal_eff = np.ascontiguousarray(np.where(cls <= 8, BPR_ALPHA * grad_out, 0.0), dtype=np.float32)
 
     nix = np.clip(((xy_km[:, 0] - xmin) / RES).astype(np.int32), 0, nx - 1)
     niy = np.clip(((xy_km[:, 1] - ymin) / RES).astype(np.int32), 0, ny - 1)
-    node_rho = rho_grid[nix, niy].astype(np.float32)
+    node_rho = rho_raw[nix, niy].astype(np.float32)
     return rho_eff, tidal_eff, node_rho, xy_km, (mlon, mlat, cos_lat)
 
 
@@ -382,16 +465,18 @@ def dijkstra_static(indptr, indices, weights, start_idx, max_sec=MAX_SEC):
 
 
 def dijkstra_bpr(indptr, indices, t_free, rho_eff, tidal_eff, start_idx, depart_sec, q_curve, a_calib, max_sec=MAX_SEC):
-    """原生 C -O3 并行安全的时变 BPR Dijkstra（自动释放 GIL）。"""
+    """原生 C -O3 并行安全的时变 BPR Dijkstra（自动释放 GIL + Jensen 均值守恒潮汐校正）。"""
     max_min = int(max_sec // 60) + 2
+    ts_arr = np.array([tidal_sign(depart_sec + m * 60.0) for m in range(max_min)], dtype=np.float64)
+    jensen = np.power(1.0 + 4.5 * (ts_arr * BPR_ALPHA) ** 2, -0.25)
     q_lut = np.ascontiguousarray(
-        [float(np.interp(((depart_sec + m * 60.0) % 86400.0) / 3600.0, DIURNAL_HOURS, q_curve)) for m in range(max_min)],
+        [float(np.interp(((depart_sec + m * 60.0) % 86400.0) / 3600.0, DIURNAL_HOURS, q_curve)) * jensen[m] for m in range(max_min)],
         dtype=np.float64,
     )
     if float(q_lut.max()) <= 1e-4:
         return dijkstra_static(indptr, indices, t_free, start_idx, max_sec=max_sec)
 
-    ts_lut = np.ascontiguousarray([tidal_sign(depart_sec + m * 60.0) for m in range(max_min)], dtype=np.float64)
+    ts_lut = np.ascontiguousarray(ts_arr, dtype=np.float64)
     n = len(indptr) - 1
 
     if _C_LIB is not None:
@@ -436,35 +521,35 @@ def dijkstra_bpr(indptr, indices, t_free, rho_eff, tidal_eff, start_idx, depart_
 
 
 def calibrate_a(indptr, indices, t_free, rho_eff, tidal_eff, node_rho, q_curve, target_1800):
-    """在建成区（node_rho > 0.75）自动校准唯一标量 a，使 18:00 随机 OD 总耗时比对齐报告值。"""
-    urban = np.where((node_rho > 0.75) & (np.diff(indptr) > 0))[0]
+    """在核心建成区（node_rho > CALIB_RHO_THRESHOLD）阻尼迭代自动校准标量 a，对齐 18:00 延时指数。"""
+    urban = np.where((node_rho > CALIB_RHO_THRESHOLD) & (np.diff(indptr) > 0))[0]
+    if len(urban) < 50:
+        urban = np.where((node_rho > 0.75) & (np.diff(indptr) > 0))[0]
     rng = np.random.default_rng(42)
-    starts = rng.choice(urban, size=10, replace=False)
-    targets = rng.choice(urban, size=35, replace=False)
+    starts = rng.choice(urban, size=min(10, len(urban)), replace=False)
+    targets = rng.choice(urban, size=min(35, len(urban)), replace=False)
 
-    f_dfs = {}
-    f_tot = 0.0
-    for s in starts:
-        df = dijkstra_static(indptr, indices, t_free, int(s), max_sec=3600.0)
-        f_dfs[int(s)] = df
-        ok = np.isfinite(df[targets]) & (df[targets] > 240.0)
-        f_tot += float(np.sum(df[targets][ok]))
-
-    a = 1.20
-    for _ in range(3):
+    f_dfs = {int(s): dijkstra_static(indptr, indices, t_free, int(s), max_sec=3600.0) for s in starts}
+    a = 2.0
+    cur_D = 1.0
+    for _ in range(5):
         with ThreadPoolExecutor(max_workers=8) as ex:
             drs = list(ex.map(
-                lambda s: dijkstra_bpr(indptr, indices, t_free, rho_eff, tidal_eff, int(s), 18 * 3600.0, q_curve, a, max_sec=5400.0),
+                lambda s: dijkstra_bpr(indptr, indices, t_free, rho_eff, tidal_eff, int(s), 18 * 3600.0, q_curve, a, max_sec=10800.0),
                 starts,
             ))
-        r_tot = 0.0
+        f_tot, r_tot = 0.0, 0.0
         for s, dr in zip(starts, drs):
             df = f_dfs[int(s)]
             ok = np.isfinite(df[targets]) & (df[targets] > 240.0) & np.isfinite(dr[targets])
+            f_tot += float(np.sum(df[targets][ok]))
             r_tot += float(np.sum(dr[targets][ok]))
-        cur_D = r_tot / f_tot
-        a *= (target_1800 - 1.0) / max(0.1, cur_D - 1.0)
-    print(f"[BPR 自动校准] a={a:.3f}（18:00 建成区延时 {cur_D:.3f} -> 目标 {target_1800}）", flush=True)
+        cur_D = r_tot / max(1.0, f_tot)
+        ratio = (target_1800 - 1.0) / max(0.05, cur_D - 1.0)
+        a = float(np.clip(a * (ratio ** 0.85), 0.10, 12.0))
+        if abs(cur_D - target_1800) < 0.01:
+            break
+    print(f"[BPR 自动校准] a={a:.3f}（18:00 核心建成区延时 {cur_D:.3f} -> 目标 {target_1800}）", flush=True)
     return a
 
 
@@ -560,7 +645,7 @@ def export_field(tag, name, origin_wgs, coords, indptr, indices, dist, half_m, w
         "size": SIZE, "meters_per_pixel": round(step, 3), "half_m": round(half_m, 1),
         "bbox_wgs": [round(min_lon, 5), round(min_lat, 5), round(max_lon, 5), round(max_lat, 5)],
         "ring_area_km2": rings,
-        "engine": "BPR-v4 (b=4, L=3km, alpha=0.12, C-O3)",
+        "engine": "BPR-v5 (b=4, L=4km, tanh^0.9, alpha=0.24/pm0.25, C-O3)",
         **extra_meta,
     }
     (OUT_FIELDS / f"{tag}.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
