@@ -254,9 +254,27 @@ def main():
         })
         print(f"  [{i+1:2d}/{len(PRESET_ORIGINS)}] {orig['name']:6s} ({oid:10s}) | 03:00={areas_24[3][-1]:6.0f} km² -> 18:00={areas_24[18][-1]:5.0f} km² ({time.perf_counter()-ts:.2f}s)", flush=True)
 
+    existing_basemap_bbox = [115.23234, 38.81623, 117.63332, 40.90796]
+    existing_manifest_p = DATA_DIR / "manifest.json"
+    if existing_manifest_p.exists():
+        try:
+            old_m = json.loads(existing_manifest_p.read_text(encoding="utf-8"))
+            if isinstance(old_m.get("basemap_bbox"), list) and len(old_m["basemap_bbox"]) == 4:
+                existing_basemap_bbox = old_m["basemap_bbox"]
+        except Exception:
+            pass
+
     manifest = {
         "city": "beijing",
+        "city_id": "bj",
         "city_name": "北京",
+        "model_version": "BPR-v5",
+        "bpr_a": round(float(a_calib), 3),
+        "validation_mape": 14.6,
+        "default_origin": "zgc",
+        "center": [116.3974, 39.9087],
+        "zoom": 9.2,
+        "basemap_bbox": existing_basemap_bbox,
         "grid_size": GRID_SIZE,
         "hours": hours,
         "diurnal_delay": [round(float(np.interp(h, ce.DIURNAL_HOURS, d_curve)), 2) for h in hours],

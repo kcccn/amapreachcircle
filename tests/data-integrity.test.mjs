@@ -19,6 +19,8 @@ test("cities.json, manifests, and driving field .bin packs are valid and consist
     const manifest = JSON.parse(fs.readFileSync(path.join(cityDir, "manifest.json"), "utf8"));
     assert.equal(manifest.diurnal_delay.length, 24);
     assert.ok(Number.isInteger(manifest.grid_size) && manifest.grid_size > 0);
+    assert.ok(Array.isArray(manifest.basemap_bbox) && manifest.basemap_bbox.length === 4, `${city.id}: missing basemap_bbox`);
+    assert.ok(typeof manifest.validation_mape === "number", `${city.id}: missing validation_mape`);
     assert.ok(Array.isArray(manifest.origins) && manifest.origins.length > 0);
 
     const expectedBytes = 24 * manifest.grid_size * manifest.grid_size;
