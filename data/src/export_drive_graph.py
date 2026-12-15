@@ -245,6 +245,10 @@ def export_city(city_key: str) -> None:
         manifest = json.loads(manifest_p.read_text(encoding="utf-8"))
         manifest["road_graph"] = "road_graph.bin.gz"
         manifest["graph_bbox"] = graph_bbox
+        manifest["select_bounds"] = {
+            "center": [round(float(cfg["bbox_center_wgs"][0]), 5), round(float(cfg["bbox_center_wgs"][1]), 5)],
+            "radius_km": 58,
+        }
         manifest["bpr_a"] = round(float(a_calib), 3)
         manifest_p.write_text(json.dumps(manifest, ensure_ascii=False), encoding="utf-8")
 

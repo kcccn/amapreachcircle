@@ -2,6 +2,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
+import zlib from "node:zlib";
+import vm from "node:vm";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
@@ -187,4 +189,59 @@ test("drive-worker init URL in web/js/drive-app.js resolves against location.hre
     /const\s+url\s*=\s*`\.\/data\//,
     "driveWorker must not be initialized with a raw relative ./data/ URL"
   );
+});
+
+test("WebGL uploadPair/uploadRef check buffer identity alongside cache key", () => {
+  const js = fs.readFileSync(path.join(WEB, "js", "drive-app.js"), "utf8");
+  assert.match(js, /if\s*\(\s*keyA\s*!==\s*uploadedKeyA\s*\|\|\s*imgA\s*!==\s*uploadedImgA\s*\)/);
+  assert.match(js, /if\s*\(\s*keyB\s*!==\s*uploadedKeyB\s*\|\|\s*imgB\s*!==\s*uploadedImgB\s*\)/);
+  assert.match(js, /if\s*\(\s*keyRef\s*!==\s*uploadedKeyRef\s*\|\|\s*img\s*!==\s*uploadedImgRef\s*\)/);
+});
+
+test("drive-worker produces distinct BPR-v5 isochrone fields for distinct Beijing points", async () => {
+  const graphGz = path.join(WEB, "data", "beijing", "road_graph.bin.gz");
+  const manifest = JSON.parse(fs.readFileSync(path.join(WEB, "data", "beijing", "manifest.json"), "utf8"));
+  const raw = zlib.gunzipSync(fs.readFileSync(graphGz));
+  const ab = raw.buffer.slice(raw.byteOffset, raw.byteOffset + raw.byteLength);
+
+  const phase1ByReq = new Map();
+  let readyPromiseResolve;
+  const readyPromise = new Promise((r) => { readyPromiseResolve = r; });
+  const sandbox = {
+    console, Math, Float32Array, Float64Array, Int32Array, Uint32Array, Uint16Array, Uint8Array, Int8Array,
+    DataView, ArrayBuffer, Set, Map, Array, Object, Number, String, Error, JSON,
+    setTimeout: () => {},
+    Blob: class { constructor(a) { this.a = a; } stream() { return { pipeThrough: () => ab }; } },
+    DecompressionStream: class {},
+    Response: class { constructor(b) { this.b = b; } async arrayBuffer() { return this.b; } },
+    fetch: async () => ({ ok: true, status: 200, arrayBuffer: async () => ab }),
+    postMessage: (m) => {
+      if (m.type === "ready") readyPromiseResolve(m);
+      if (m.type === "phase1") phase1ByReq.set(m.reqId, m);
+    },
+  };
+  sandbox.self = sandbox;
+  vm.runInNewContext(fs.readFileSync(path.join(WEB, "js", "drive-worker.js"), "utf8"), sandbox);
+  sandbox.onmessage({
+    data: {
+      type: "init",
+      url: "https://example.com/road_graph.bin.gz",
+      diurnalDelay: manifest.diurnal_delay,
+      gridSize: manifest.grid_size || 384,
+      landmarks: manifest.origins.map((o) => ({ id: o.id, wgs: o.wgs })),
+    },
+  });
+  await readyPromise;
+
+  sandbox.onmessage({ data: { type: "compute", reqId: 1, lon: 116.3105, lat: 39.9834, h0: 18, h1: 18 } });
+  sandbox.onmessage({ data: { type: "compute", reqId: 2, lon: 116.4618, lat: 39.9087, h0: 18, h1: 18 } });
+
+  const r1 = phase1ByReq.get(1);
+  const r2 = phase1ByReq.get(2);
+  assert.ok(r1 && r2, "both custom compute calls must emit phase1");
+  let diffPixels = 0;
+  for (let i = 0; i < r1.frames[18].length; i++) {
+    if (r1.frames[18][i] !== r2.frames[18][i]) diffPixels++;
+  }
+  assert.ok(diffPixels > 1000, `expected >1000 differing pixels, got ${diffPixels}`);
 });

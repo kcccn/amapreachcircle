@@ -42,6 +42,14 @@ test("cities.json, manifests, and driving field .bin packs are valid and consist
       const expectedGraphBytes = 32 + n * 9 + m * 8;
       assert.equal(gbuf.byteLength, expectedGraphBytes, `${city.id}: DRG1 byte length mismatch`);
       assert.ok(Array.isArray(manifest.graph_bbox) && manifest.graph_bbox.length === 4, `${city.id}: missing graph_bbox`);
+      assert.ok(
+        manifest.select_bounds &&
+          Array.isArray(manifest.select_bounds.center) &&
+          manifest.select_bounds.center.length === 2 &&
+          Number.isFinite(manifest.select_bounds.radius_km) &&
+          manifest.select_bounds.radius_km > 0,
+        `${city.id}: invalid or missing select_bounds`
+      );
     }
   }
 });
