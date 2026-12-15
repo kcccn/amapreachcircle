@@ -69,5 +69,14 @@ test("beijing_metro and shanghai_metro graphs and station_patches.bin.gz dimensi
     const raw = zlib.gunzipSync(fs.readFileSync(patchPath));
     const expectedBytes = graph.stations.length * graph.patch.size * graph.patch.size;
     assert.equal(raw.byteLength, expectedBytes, `${folder}: station_patches.bin.gz decompressed size mismatch`);
+
+    const roadsPath = path.join(metroDir, "walk_roads.bin.gz");
+    assert.ok(fs.existsSync(roadsPath), `${folder}: missing walk_roads.bin.gz`);
+    const wrd = zlib.gunzipSync(fs.readFileSync(roadsPath));
+    assert.equal(wrd.subarray(0, 4).toString("ascii"), "WRD1", `${folder}: invalid WRD1 magic`);
+    const rn = wrd.readUInt32LE(4);
+    const re = wrd.readUInt32LE(8);
+    assert.ok(rn > 50000 && re > 50000, `${folder}: unexpectedly small walk_roads graph`);
+    assert.equal(wrd.byteLength, 32 + rn * 9 + re * 9, `${folder}: WRD1 byte length mismatch`);
   }
 });
