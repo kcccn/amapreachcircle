@@ -86,7 +86,8 @@ test("Toy packaging redlines on web/index.html and web/css/*.css", () => {
     const url = m[1];
     if (/^https?:\/\//i.test(url)) continue;
     assert.ok(url.startsWith("./"), `local asset must use relative ./ path: ${url}`);
-    const resolved = path.join(WEB, url.slice(2));
+    const cleanUrl = url.slice(2).split("?")[0];
+    const resolved = path.join(WEB, cleanUrl);
     assert.ok(fs.existsSync(resolved), `referenced local asset does not exist: ${url}`);
   }
 
