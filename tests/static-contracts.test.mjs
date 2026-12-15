@@ -16,9 +16,11 @@ function listFiles(dir, ext) {
     .map((f) => path.join(dir, f));
 }
 
-test("JS syntax check: drive-app.js and all metro ES modules", () => {
+test("JS syntax check: drive-app.js, drive-worker.js and all metro ES modules", () => {
   const driveApp = path.join(WEB, "js", "drive-app.js");
   execFileSync(process.execPath, ["--check", driveApp], { stdio: "pipe" });
+  const driveWorker = path.join(WEB, "js", "drive-worker.js");
+  execFileSync(process.execPath, ["--check", driveWorker], { stdio: "pipe" });
 
   const metroFiles = listFiles(METRO_DIR, ".js");
   assert.ok(metroFiles.length >= 6, "expected metro module files");

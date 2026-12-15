@@ -31,6 +31,18 @@ test("cities.json, manifests, and driving field .bin packs are valid and consist
       const raw = zlib.gunzipSync(fs.readFileSync(binPath));
       assert.equal(raw.byteLength, expectedBytes, `${orig.id}.bin decompressed size mismatch`);
     }
+
+    if (manifest.road_graph) {
+      const graphPath = path.join(cityDir, manifest.road_graph);
+      assert.ok(fs.existsSync(graphPath), `${city.id}: missing road_graph ${manifest.road_graph}`);
+      const gbuf = zlib.gunzipSync(fs.readFileSync(graphPath));
+      assert.equal(gbuf.subarray(0, 4).toString("ascii"), "DRG1", `${city.id}: invalid DRG1 magic`);
+      const n = gbuf.readUInt32LE(4);
+      const m = gbuf.readUInt32LE(8);
+      const expectedGraphBytes = 32 + n * 9 + m * 8;
+      assert.equal(gbuf.byteLength, expectedGraphBytes, `${city.id}: DRG1 byte length mismatch`);
+      assert.ok(Array.isArray(manifest.graph_bbox) && manifest.graph_bbox.length === 4, `${city.id}: missing graph_bbox`);
+    }
   }
 });
 
