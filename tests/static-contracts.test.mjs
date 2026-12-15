@@ -171,3 +171,19 @@ test("GLSL shaders in web/js/drive-app.js have no duplicate function definitions
     assert.ok(seen.has("main()"), `${name}: missing main()`);
   }
 });
+
+test("drive-worker init URL in web/js/drive-app.js resolves against location.href", () => {
+  const js = fs.readFileSync(path.join(WEB, "js", "drive-app.js"), "utf8");
+  const initFn = js.match(/function\s+ensureDriveWorker\s*\(\)\s*\{([\s\S]*?)^\}/m);
+  assert.ok(initFn, "ensureDriveWorker() must exist");
+  assert.match(
+    initFn[1],
+    /new\s+URL\(\s*`\.\/data\/\$\{folder\}\/\$\{manifest\.road_graph\}`\s*,\s*location\.href\s*\)\.href/,
+    "driveWorker must receive an absolute URL resolved against location.href"
+  );
+  assert.doesNotMatch(
+    initFn[1],
+    /const\s+url\s*=\s*`\.\/data\//,
+    "driveWorker must not be initialized with a raw relative ./data/ URL"
+  );
+});
